@@ -17,10 +17,10 @@ export interface ThemeState {
 }
 
 export interface ThemeControls extends ThemeState {
-  /** Switch the palette; the side stays. */
-  setTheme(theme: string): void;
-  /** Pick a side, or `system` to follow the OS setting. */
-  setPolarity(polarity: PolarityPreference): void;
+  /** Switch the palette; the side stays. `options.origin` is where the transition spreads from. */
+  setTheme(theme: string, options?: ThemePreferenceOptions): void;
+  /** Pick a side, or `system` to follow the OS setting. `options.origin` is where the transition spreads from. */
+  setPolarity(polarity: PolarityPreference, options?: ThemePreferenceOptions): void;
 }
 
 export type ThemeBootConfig = { key: string; declared: ThemeState };
