@@ -2,7 +2,7 @@
 
 import './input.css';
 
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type {
   ChangeEvent,
   ClipboardEvent,
@@ -15,7 +15,12 @@ import type {
 } from 'react';
 
 import type { DataAttributes } from '../../../dom-props';
+import { animate } from '../../../engine';
+import { motionFor } from '../../../tokens/motion-tokens';
 import { cx } from '../../internal/utils/cx';
+
+const ACCEPT_LIFT = 1.08;
+const ACCEPT_STAGGER = 0.03;
 
 interface OtpFieldOwnProps {
   /** Number of slots. @default 6 */
@@ -28,6 +33,10 @@ interface OtpFieldOwnProps {
   group?: number;
   /** Error state (red slots + ring). */
   error?: boolean;
+  /** Accepted state: the slots take the accent, and a ripple runs across them as it turns on. */
+  success?: boolean;
+  /** Keep the digits on show but refuse edits - while the code is being checked. */
+  readOnly?: boolean;
   /** Disable every slot. */
   disabled?: boolean;
   /** Slot width, height and digit type. @default 'md' */
@@ -49,6 +58,8 @@ export function OtpField({
   onChange,
   group,
   error,
+  success,
+  readOnly,
   disabled,
   size = 'md',
   className = '',
@@ -56,6 +67,20 @@ export function OtpField({
   htmlProps,
 }: OtpFieldProps) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
+  const accepted = useRef(Boolean(success));
+  useLayoutEffect(() => {
+    const was = accepted.current;
+    accepted.current = Boolean(success);
+    if (!success || was) return;
+    refs.current.forEach((slot, i) => {
+      if (!slot) return;
+      const motion = motionFor(slot);
+      animate(slot, {
+        scale: [1, ACCEPT_LIFT, 1],
+        timing: { duration: motion.dur.moderate, ease: motion.ease.entrance, delay: i * ACCEPT_STAGGER },
+      });
+    });
+  }, [success]);
   const chars = String(value).slice(0, length).padEnd(length).split('');
   const emit = (s: string) => onChange && onChange(s.replace(/ +$/, '').slice(0, length));
   const setAt = (i: number, ch: string) => {
@@ -86,7 +111,13 @@ export function OtpField({
     go(Math.min(start + digits.length, length - 1));
   };
 
-  const cls = cx('zc-otp', size === 'sm' && 'zc-otp--sm', error && 'zc-is-error', className);
+  const cls = cx(
+    'zc-otp',
+    size === 'sm' && 'zc-otp--sm',
+    error && 'zc-is-error',
+    success && 'zc-is-success',
+    className,
+  );
 
   const cells: ReactNode[] = [];
   for (let i = 0; i < length; i++) {
@@ -101,7 +132,9 @@ export function OtpField({
         inputMode="numeric"
         autoComplete="one-time-code"
         disabled={disabled}
+        readOnly={readOnly}
         aria-invalid={error || undefined}
+        style={{ '--_otp-delay': `${i * ACCEPT_STAGGER}s` } as CSSProperties}
         value={chars[i].trim()}
         data-filled={chars[i].trim() ? 'true' : 'false'}
         onFocus={(e: FocusEvent<HTMLInputElement>) => caretEnd(e.target)}
