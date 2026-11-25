@@ -4,10 +4,11 @@
   .zc-mdt {
     /* immune to the global slow-mo the engine applies to --duration-* */
     --duration-fast: 140ms;
-    --duration-base: 200ms;
-    --duration-slow: 300ms;
-    --duration-slower: 450ms;
-    --duration-slowest: 900ms;
+    --duration-base: 240ms;
+    --duration-moderate: 320ms;
+    --duration-slow: 420ms;
+    --duration-slower: 600ms;
+    --duration-slowest: 800ms;
     --duration-spin: 600ms;
     --duration-pulse: 1600ms;
 
