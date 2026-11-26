@@ -27,7 +27,7 @@ export type Bezier = [number, number, number, number];
 export type { DistanceToken, DurationToken, EaseToken, ScaleToken } from './motion-scale';
 
 export interface MotionTokens {
-  /** seconds - fast 0.14 - base 0.2 - slow 0.3 - slower 0.45 - slowest 0.9 */
+  /** seconds - fast 0.14 - base 0.24 - moderate 0.32 - slow 0.42 - slower 0.6 - slowest 0.8 */
   dur: Record<DurationToken, number>;
   ease: Record<EaseToken, Bezier>;
   dist: Record<DistanceToken, number>;
@@ -45,8 +45,8 @@ export interface MotionTokens {
 
 type MotionScales = Pick<MotionTokens, 'dur' | 'ease' | 'dist' | 'scale'>;
 
-const DURATION_TOKENS: DurationToken[] = ['fast', 'base', 'slow', 'slower', 'slowest'];
-const EASE_TOKENS: EaseToken[] = ['standard', 'entrance', 'exit', 'spring', 'glide'];
+const DURATION_TOKENS: DurationToken[] = ['fast', 'base', 'moderate', 'slow', 'slower', 'slowest'];
+const EASE_TOKENS: EaseToken[] = ['standard', 'entrance', 'exit', 'spring', 'glide', 'move'];
 const DISTANCE_TOKENS: DistanceToken[] = ['sm', 'md', 'lg'];
 const SCALE_TOKENS: ScaleToken[] = ['panel', 'floating', 'chip'];
 
@@ -69,7 +69,7 @@ function build(scales: MotionScales): MotionTokens {
     t: {
       enter: { duration: dur.base, ease: ease.entrance },
       exit: { duration: dur.fast, ease: ease.exit },
-      layout: { duration: dur.slow, ease: ease.entrance },
+      layout: { duration: dur.base, ease: ease.entrance },
       settle: reduced ? { duration: 0 } : { type: 'spring', visualDuration: dur.fast, bounce: 0.25 },
       glide: { duration: dur.base, ease: ease.glide },
     },

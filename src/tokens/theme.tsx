@@ -9,7 +9,7 @@ export type {
   ThemeTransitionOptions,
   ThemeTransitionSetting,
 } from '../components/expressive/theme-transition/theme-transition';
-export type { Polarity, PolarityPreference, ThemeControls, ThemeState } from './theme-store';
+export type { Polarity, PolarityPreference, ThemeControls, ThemePreferenceOptions, ThemeState } from './theme-store';
 export { useTheme } from './theme-sync';
 
 export interface ZyncatThemeProps {

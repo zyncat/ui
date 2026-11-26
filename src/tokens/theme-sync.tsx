@@ -8,8 +8,10 @@ import * as store from './theme-store';
 
 const loadThemeTransition = () => import('../components/expressive/theme-transition/theme-transition');
 
-const setTheme = (theme: string) => store.setThemePreference({ theme });
-const setPolarity = (polarity: store.PolarityPreference) => store.setThemePreference({ polarity });
+const setTheme = (theme: string, options?: store.ThemePreferenceOptions) =>
+  store.setThemePreference({ theme }, options);
+const setPolarity = (polarity: store.PolarityPreference, options?: store.ThemePreferenceOptions) =>
+  store.setThemePreference({ polarity }, options);
 
 export function useTheme(): store.ThemeControls {
   const state = useSyncExternalStore(store.subscribeTheme, store.getThemeSnapshot, store.getServerThemeSnapshot);

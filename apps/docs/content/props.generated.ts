@@ -1023,6 +1023,16 @@ export const GENERATED_PROPS: Record<string, PropRow[]> = {
     { name: 'onChange', type: '(value: string) => void', description: 'Called with the next value string.' },
     { name: 'group', type: 'number', description: 'Insert a separator every N slots (e.g. 3 - "-------").' },
     { name: 'error', type: 'boolean', description: 'Error state (red slots + ring).' },
+    {
+      name: 'success',
+      type: 'boolean',
+      description: 'Accepted state: the slots take the accent, and a ripple runs across them as it turns on.',
+    },
+    {
+      name: 'readOnly',
+      type: 'boolean',
+      description: 'Keep the digits on show but refuse edits - while the code is being checked.',
+    },
     { name: 'disabled', type: 'boolean', description: 'Disable every slot.' },
     { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Slot width, height and digit type.' },
     { name: 'className', type: 'string', description: 'Extra class(es) appended to the root wrapper.' },

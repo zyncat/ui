@@ -39,7 +39,7 @@
     "src/components/primitives/checkbox/Checkbox.tsx": 11,
     "src/components/primitives/collapse/Collapse.tsx": 9,
     "src/components/primitives/input/NumberField.tsx": 11,
-    "src/components/primitives/input/OtpField.tsx": 9,
+    "src/components/primitives/input/OtpField.tsx": 11,
     "src/components/primitives/input/TextField.tsx": 6,
     "src/components/primitives/radio-group/RadioGroup.tsx": 13,
     "src/components/primitives/tag/Tag.tsx": 13,

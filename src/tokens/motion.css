@@ -2,24 +2,31 @@
 
 @layer zyncat.tokens {
   :root {
-    --duration-fast: 140ms; /* micro feedback - hover washes, presses, control tint */
-    --duration-base: 200ms; /* standard element transitions - fades, toggles, badge morphs */
-    --duration-slow: 300ms; /* layout-scale movement - Collapse, panel resizes, reordering */
-    --duration-slower: 450ms; /* large-surface movement - dialog, sheet, page-scale reveals */
-    --duration-slowest: 900ms; /* hero-scale movement - card expansion, container transforms */
+    --duration-fast: 140ms; /* micro feedback - hover washes, presses, control tint, an exit */
+    --duration-base: 240ms; /* standard element transitions - fades, toggles, a pill gliding between rows */
+    --duration-moderate: 320ms; /* small layout movement - a fold opening, a reorder, a FLIP to a new place */
+    --duration-slow: 420ms; /* layout-scale movement - Collapse, panel resizes, a larger block arriving */
+    --duration-slower: 600ms; /* large-surface movement - dialog, sheet, an element flying across the page */
+    --duration-slowest: 800ms; /* hero-scale movement - container morphs, slow cross-fades of a whole view */
     --duration-spin: 1000ms; /* continuous loaders only, outside the UI-transition scale */
     --duration-pulse: 1600ms; /* ambient breathing, not collapsed under reduced motion */
 
-    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --ease-entrance: cubic-bezier(0.25, 1, 0.4, 1);
-    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-    --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* brisk start, soft landing - state changes and the press */
+    --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1); /* hard deceleration - content arriving, a figure rolling */
+    --ease-exit: cubic-bezier(0.3, 0, 0.3, 1); /* soft both ends - content leaving, a fade away */
+    --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1); /* overshoots then settles - a pop-in, a confirmation */
     --ease-glide: cubic-bezier(
-      0.32,
-      0.55,
-      0,
+      0.22,
+      1,
+      0.36,
       1
     ); /* fast out, soft landing - a persistent element moving to a new target, never enter/exit */
+    --ease-move: cubic-bezier(
+      0.55,
+      0,
+      0.15,
+      1
+    ); /* gathers then lands - travel across space: a fold, a FLIP, a flight */
 
     --distance-sm: 0.5rem; /* 8px - settling into place */
     --distance-md: 1rem; /* 16px - arriving from an adjacent position - page turns, tab panels, paged ranges */
@@ -48,6 +55,7 @@
     :root {
       --duration-fast: 1ms;
       --duration-base: 1ms;
+      --duration-moderate: 1ms;
       --duration-slow: 1ms;
       --duration-slower: 1ms;
       --duration-slowest: 1ms;

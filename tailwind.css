@@ -164,6 +164,7 @@
   --ease-exit: var(--ease-exit);
   --ease-spring: var(--ease-spring);
   --ease-glide: var(--ease-glide);
+  --ease-move: var(--ease-move);
 }
 
 @utility duration-fast {
@@ -171,6 +172,9 @@
 }
 @utility duration-base {
   transition-duration: var(--duration-base);
+}
+@utility duration-moderate {
+  transition-duration: var(--duration-moderate);
 }
 @utility duration-slow {
   transition-duration: var(--duration-slow);

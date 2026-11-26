@@ -100,15 +100,17 @@ export interface ShapeTokens {
 
 /** The time bands. */
 export interface MotionDurationTokens {
-  /** `--duration-fast` - micro feedback - hover washes, presses, control tint. Default: `140ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-fast` - micro feedback - hover washes, presses, control tint, an exit. Default: `140ms`. Collapses to `1ms` under reduced motion. */
   fast?: string | number;
-  /** `--duration-base` - standard element transitions - fades, toggles, badge morphs. Default: `200ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-base` - standard element transitions - fades, toggles, a pill gliding between rows. Default: `240ms`. Collapses to `1ms` under reduced motion. */
   base?: string | number;
-  /** `--duration-slow` - layout-scale movement - Collapse, panel resizes, reordering. Default: `300ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-moderate` - small layout movement - a fold opening, a reorder, a FLIP to a new place. Default: `320ms`. Collapses to `1ms` under reduced motion. */
+  moderate?: string | number;
+  /** `--duration-slow` - layout-scale movement - Collapse, panel resizes, a larger block arriving. Default: `420ms`. Collapses to `1ms` under reduced motion. */
   slow?: string | number;
-  /** `--duration-slower` - large-surface movement - dialog, sheet, page-scale reveals. Default: `450ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-slower` - large-surface movement - dialog, sheet, an element flying across the page. Default: `600ms`. Collapses to `1ms` under reduced motion. */
   slower?: string | number;
-  /** `--duration-slowest` - hero-scale movement - card expansion, container transforms. Default: `900ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-slowest` - hero-scale movement - container morphs, slow cross-fades of a whole view. Default: `800ms`. Collapses to `1ms` under reduced motion. */
   slowest?: string | number;
   /** `--duration-spin` - continuous loaders only, outside the UI-transition scale. Default: `1000ms`. Collapses to `2000ms` under reduced motion. */
   spin?: string | number;
@@ -118,16 +120,18 @@ export interface MotionDurationTokens {
 
 /** The brand curves. */
 export interface MotionEaseTokens {
-  /** `--ease-standard`. Default: `cubic-bezier(0.2, 0, 0, 1)`. */
+  /** `--ease-standard` - brisk start, soft landing - state changes and the press. Default: `cubic-bezier(0.2, 0, 0, 1)`. */
   standard?: string | number;
-  /** `--ease-entrance`. Default: `cubic-bezier(0.25, 1, 0.4, 1)`. */
+  /** `--ease-entrance` - hard deceleration - content arriving, a figure rolling. Default: `cubic-bezier(0.22, 1, 0.36, 1)`. */
   entrance?: string | number;
-  /** `--ease-exit`. Default: `cubic-bezier(0.4, 0, 1, 1)`. */
+  /** `--ease-exit` - soft both ends - content leaving, a fade away. Default: `cubic-bezier(0.3, 0, 0.3, 1)`. */
   exit?: string | number;
-  /** `--ease-spring`. Default: `cubic-bezier(0.34, 1.4, 0.5, 1)`. */
+  /** `--ease-spring` - overshoots then settles - a pop-in, a confirmation. Default: `cubic-bezier(0.3, 1.5, 0.5, 1)`. */
   spring?: string | number;
-  /** `--ease-glide` - fast out, soft landing - a persistent element moving to a new target, never enter/exit. Default: `cubic-bezier( 0.32, 0.55, 0, 1 )`. */
+  /** `--ease-glide` - fast out, soft landing - a persistent element moving to a new target, never enter/exit. Default: `cubic-bezier( 0.22, 1, 0.36, 1 )`. */
   glide?: string | number;
+  /** `--ease-move` - gathers then lands - travel across space: a fold, a FLIP, a flight. Default: `cubic-bezier( 0.55, 0, 0.15, 1 )`. */
+  move?: string | number;
 }
 
 /** How far a surface travels on the way in or out. */
@@ -641,30 +645,34 @@ export interface TokenProperties {
   '--glow-accent'?: string | number;
   /** `--glow-danger`. Default: `0 4px 16px oklch(from var(--danger) 0.602 0.196 h / calc(0.4 * var(--glow-strength)))`. Re-derived on every theme root. */
   '--glow-danger'?: string | number;
-  /** `--duration-fast` - micro feedback - hover washes, presses, control tint. Default: `140ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-fast` - micro feedback - hover washes, presses, control tint, an exit. Default: `140ms`. Collapses to `1ms` under reduced motion. */
   '--duration-fast'?: string | number;
-  /** `--duration-base` - standard element transitions - fades, toggles, badge morphs. Default: `200ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-base` - standard element transitions - fades, toggles, a pill gliding between rows. Default: `240ms`. Collapses to `1ms` under reduced motion. */
   '--duration-base'?: string | number;
-  /** `--duration-slow` - layout-scale movement - Collapse, panel resizes, reordering. Default: `300ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-moderate` - small layout movement - a fold opening, a reorder, a FLIP to a new place. Default: `320ms`. Collapses to `1ms` under reduced motion. */
+  '--duration-moderate'?: string | number;
+  /** `--duration-slow` - layout-scale movement - Collapse, panel resizes, a larger block arriving. Default: `420ms`. Collapses to `1ms` under reduced motion. */
   '--duration-slow'?: string | number;
-  /** `--duration-slower` - large-surface movement - dialog, sheet, page-scale reveals. Default: `450ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-slower` - large-surface movement - dialog, sheet, an element flying across the page. Default: `600ms`. Collapses to `1ms` under reduced motion. */
   '--duration-slower'?: string | number;
-  /** `--duration-slowest` - hero-scale movement - card expansion, container transforms. Default: `900ms`. Collapses to `1ms` under reduced motion. */
+  /** `--duration-slowest` - hero-scale movement - container morphs, slow cross-fades of a whole view. Default: `800ms`. Collapses to `1ms` under reduced motion. */
   '--duration-slowest'?: string | number;
   /** `--duration-spin` - continuous loaders only, outside the UI-transition scale. Default: `1000ms`. Collapses to `2000ms` under reduced motion. */
   '--duration-spin'?: string | number;
   /** `--duration-pulse` - ambient breathing, not collapsed under reduced motion. Default: `1600ms`. */
   '--duration-pulse'?: string | number;
-  /** `--ease-standard`. Default: `cubic-bezier(0.2, 0, 0, 1)`. */
+  /** `--ease-standard` - brisk start, soft landing - state changes and the press. Default: `cubic-bezier(0.2, 0, 0, 1)`. */
   '--ease-standard'?: string | number;
-  /** `--ease-entrance`. Default: `cubic-bezier(0.25, 1, 0.4, 1)`. */
+  /** `--ease-entrance` - hard deceleration - content arriving, a figure rolling. Default: `cubic-bezier(0.22, 1, 0.36, 1)`. */
   '--ease-entrance'?: string | number;
-  /** `--ease-exit`. Default: `cubic-bezier(0.4, 0, 1, 1)`. */
+  /** `--ease-exit` - soft both ends - content leaving, a fade away. Default: `cubic-bezier(0.3, 0, 0.3, 1)`. */
   '--ease-exit'?: string | number;
-  /** `--ease-spring`. Default: `cubic-bezier(0.34, 1.4, 0.5, 1)`. */
+  /** `--ease-spring` - overshoots then settles - a pop-in, a confirmation. Default: `cubic-bezier(0.3, 1.5, 0.5, 1)`. */
   '--ease-spring'?: string | number;
-  /** `--ease-glide` - fast out, soft landing - a persistent element moving to a new target, never enter/exit. Default: `cubic-bezier( 0.32, 0.55, 0, 1 )`. */
+  /** `--ease-glide` - fast out, soft landing - a persistent element moving to a new target, never enter/exit. Default: `cubic-bezier( 0.22, 1, 0.36, 1 )`. */
   '--ease-glide'?: string | number;
+  /** `--ease-move` - gathers then lands - travel across space: a fold, a FLIP, a flight. Default: `cubic-bezier( 0.55, 0, 0.15, 1 )`. */
+  '--ease-move'?: string | number;
   /** `--distance-sm` - 8px - settling into place. Default: `0.5rem`. */
   '--distance-sm'?: string | number;
   /** `--distance-md` - 16px - arriving from an adjacent position - page turns, tab panels, paged ranges. Default: `1rem`. */
@@ -862,6 +870,7 @@ export interface ThemeSet {
 export const reducedMotionTokens: Readonly<Record<string, string>> = {
   '--duration-fast': '1ms',
   '--duration-base': '1ms',
+  '--duration-moderate': '1ms',
   '--duration-slow': '1ms',
   '--duration-slower': '1ms',
   '--duration-slowest': '1ms',

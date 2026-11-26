@@ -307,6 +307,12 @@
   .zc-otp.zc-is-error .zc-otp__slot:focus {
     outline: var(--ring-danger);
   }
+  .zc-otp.zc-is-success .zc-otp__slot {
+    border-color: var(--accent);
+    background: var(--accent-subtle);
+    color: var(--text-accent);
+    transition-delay: var(--_otp-delay, 0s);
+  }
 
   @media (pointer: coarse) {
     .zc-fld input.zc-fld__input,
