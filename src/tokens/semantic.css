@@ -5,34 +5,29 @@
   [data-polarity='light'] {
     color-scheme: light;
 
-    /* Canvas, cards and panels share the top of the ramp, separated by hairlines rather than tint. */
-    --bg-app: var(--gray-0);
+    --bg-app: oklch(from var(--neutral) 0.96 0.0103 calc(h - 8));
     --bg-surface: var(--gray-0);
     --bg-surface-raised: var(--gray-0);
-    --bg-subtle: var(--gray-50);
-    --bg-muted: var(--gray-100);
-    --bg-inset: var(--gray-150);
-    --bg-overlay: color-mix(in oklab, var(--gray-900) 44%, transparent);
+    --bg-subtle: oklch(from var(--neutral) 0.984 0.0021 calc(h + 15));
+    --bg-muted: oklch(from var(--neutral) 0.965 0.0032 calc(h + 15));
+    --bg-inset: oklch(from var(--neutral) 0.921 0.0054 calc(h + 15));
+    --bg-overlay: rgb(var(--shadow-rgb) / 0.38);
 
-    --text-strong: var(--gray-950);
-    --text-body: var(--gray-800);
-    --text-secondary: var(--gray-700);
-    --text-muted: var(--gray-600);
-    --text-subtle: var(--gray-500);
-    --text-disabled: var(--gray-400);
+    --text-strong: oklch(from var(--neutral) 0.229 0.0218 calc(h + 9));
+    --text-body: oklch(from var(--neutral) 0.346 0.0378 calc(h + 3));
+    --text-secondary: oklch(from var(--neutral) 0.408 0.0333 calc(h + 2));
+    --text-muted: oklch(from var(--neutral) 0.468 0.0295 calc(h + 2));
+    --text-subtle: oklch(from var(--neutral) 0.509 0.0259 h);
+    --text-disabled: oklch(from var(--neutral) 0.694 0.0211 calc(h - 1));
     /* The ink on a strong-ink fill - the canvas colour in either polarity. */
     --text-inverse: var(--gray-0);
 
-    /* One rung lighter than the ink roles: Stripe hangs its hairline on gray-150, not gray-200. */
-    --border-subtle: var(--gray-100);
-    --border-default: var(--gray-150);
-    --border-strong: var(--gray-200);
+    --border-subtle: oklch(from var(--neutral) 0.946 0.0079 calc(h - 5));
+    --border-default: oklch(from var(--neutral) 0.901 0.0115 calc(h - 6));
+    --border-strong: oklch(from var(--neutral) 0.807 0.0184 calc(h - 3));
 
-    /* Stripe's slate rung at the alpha that lands its hover face exactly on the canvas: translucent,
-       so a tinted surface still shows through instead of being covered. Held at the ramp's distance
-       from --neutral, so a retint carries the hover with it. */
-    --bg-hover: oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.246);
-    --bg-press: oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.291);
+    --bg-hover: rgb(var(--shadow-rgb) / 0.05);
+    --bg-press: rgb(var(--shadow-rgb) / 0.08);
   }
 
   :root,
@@ -47,10 +42,13 @@
     --accent-border: oklch(from var(--accent) 0.88 min(c, 0.066) h);
     --accent-disabled: oklch(from var(--accent) 0.795 min(c, 0.092) h);
     --accent-wash: oklch(from var(--accent) l c h / 0.08);
-    --text-accent: oklch(from var(--accent) calc(l - 0.17) calc(c - 0.018) h);
+    --text-accent: oklch(from var(--accent) min(l - 0.075, 0.49) max(c - 0.006, 0) h);
 
     /* The ink on a hue fill - the ramp's lightest rung in either polarity. */
     --text-on-accent: var(--gray-0);
+
+    --ink: var(--text-strong);
+    --on-ink: var(--bg-surface);
 
     --neutral-wash: var(--bg-hover);
     --neutral-wash-press: var(--bg-press);

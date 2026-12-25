@@ -35,11 +35,7 @@
 
   .zc-dropdown__item-check {
     flex: 0 0 auto;
-    color: var(--accent);
-  }
-  .zc-dropdown__item[data-selected='true'] .zc-menu-row__label,
-  .zc-dropdown__item[data-selected='true'] .zc-menu-row__icon {
-    color: var(--text-accent);
+    color: var(--text-strong);
   }
 
   .zc-dropdown__item[data-danger='true'] {
@@ -49,7 +45,6 @@
     color: var(--danger-text);
   }
   .zc-dropdown__item[data-danger='true'] .zc-menu-row__icon,
-  .zc-dropdown__item[data-danger='true'] .zc-dropdown__item-check,
   .zc-dropdown__item[data-danger='true'] .zc-dropdown__item-caret {
     color: var(--danger);
   }
@@ -60,11 +55,18 @@
   }
   .zc-dropdown__item[data-disabled='true'] .zc-menu-row__icon,
   .zc-dropdown__item[data-disabled='true'] .zc-menu-row__label,
-  .zc-dropdown__item[data-disabled='true'] .zc-dropdown__item-check,
   .zc-dropdown__item[data-disabled='true'] .zc-dropdown__item-shortcut,
   .zc-dropdown__item[data-disabled='true'] .zc-menu-row__desc,
   .zc-dropdown__item[data-disabled='true'] .zc-dropdown__item-caret {
     color: var(--text-disabled);
+  }
+
+  .zc-dropdown__item[data-selected='true'] .zc-menu-row__icon {
+    color: var(--text-strong);
+  }
+  .zc-dropdown__item[data-selected='true']:not([data-danger='true']) .zc-menu-row__label {
+    font-weight: var(--weight-semibold);
+    color: var(--text-strong);
   }
 
   .zc-dropdown__item-shortcut {

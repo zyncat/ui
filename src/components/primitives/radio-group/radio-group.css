@@ -21,13 +21,12 @@
   }
 
   .zc-rg__label {
-    font: var(--type-caption);
+    font: var(--type-body);
     font-weight: var(--weight-medium);
-    color: var(--text-body);
+    color: var(--text-strong);
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    line-height: 1;
     padding: 0;
   }
   .zc-rg__req {
@@ -137,7 +136,7 @@
     width: var(--radio-group-dot-inner);
     height: var(--radio-group-dot-inner);
     border-radius: var(--radius-full);
-    background: var(--accent);
+    background: var(--text-strong);
     pointer-events: none;
     will-change: transform;
   }
@@ -168,11 +167,6 @@
     transform: scale(0.92);
   }
 
-  /* A React class, not :checked - Chromium does not reliably restyle :has() on a radio's implicit sibling uncheck. */
-  .zc-rg-opt.zc-is-selected .zc-rg-opt__dot {
-    border-color: var(--accent);
-  }
-
   .zc-rg-opt__input:focus-visible ~ .zc-rg-opt__control .zc-rg-opt__dot {
     border-color: var(--accent);
     outline: var(--ring-accent);
@@ -191,11 +185,9 @@
     background: var(--bg-muted);
     border-color: var(--border-default);
   }
-  .zc-rg-opt.zc-is-disabled.zc-is-selected .zc-rg-opt__dot {
-    border-color: var(--border-strong);
-  }
-  .zc-rg-opt.zc-is-disabled.zc-is-selected .zc-rg__marker {
-    background: var(--text-disabled);
+  /* A React class, not :checked - Chromium does not reliably restyle :has() on a radio's implicit sibling uncheck. */
+  .zc-rg .zc-rg-opt.zc-is-selected .zc-rg-opt__dot {
+    border-color: var(--text-strong);
   }
 
   .zc-rg--cards .zc-rg-opt {
@@ -204,8 +196,7 @@
     padding: var(--space-4);
     background: var(--bg-surface);
     border: var(--border-hairline) solid var(--border-default);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-xs);
+    border-radius: var(--radius-xl);
     transition:
       var(--transition-control),
       transform var(--duration-fast) var(--ease-standard);
@@ -216,9 +207,11 @@
   }
   .zc-rg--cards .zc-rg-opt:active:not(.zc-is-disabled) {
     transform: translateY(var(--space-px));
-    box-shadow: var(--shadow-xs);
   }
 
+  .zc-rg--cards .zc-rg-opt__label {
+    font-weight: var(--weight-medium);
+  }
   .zc-rg--cards .zc-rg-opt__control {
     order: 3;
     margin-left: auto;
@@ -238,9 +231,8 @@
 
     inset: calc(-1 * var(--border-hairline));
     z-index: 1;
-    border: var(--border-hairline) solid var(--accent-border);
-    border-radius: var(--radius-lg);
-    background: var(--accent-wash);
+    border: calc(2 * var(--space-px)) solid var(--text-strong);
+    border-radius: var(--radius-xl);
     pointer-events: none;
   }
 
@@ -254,9 +246,6 @@
     position: relative;
     z-index: 2;
   }
-  .zc-rg--cards .zc-rg-opt.zc-is-selected .zc-rg-opt__icon {
-    color: var(--text-accent);
-  }
   .zc-rg--cards .zc-rg-opt:has(.zc-rg-opt__input:focus-visible) {
     outline: var(--ring-accent);
   }
@@ -264,10 +253,12 @@
   .zc-rg--cards .zc-rg-opt.zc-is-disabled {
     background: var(--bg-subtle);
     border-color: var(--border-subtle);
-    box-shadow: none;
   }
   .zc-rg--cards .zc-rg-opt.zc-is-disabled .zc-rg-opt__icon {
     color: var(--text-disabled);
+  }
+  .zc-rg--cards .zc-rg-opt.zc-is-selected .zc-rg-opt__icon {
+    color: var(--text-strong);
   }
 
   .zc-rg__msg {

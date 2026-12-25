@@ -636,7 +636,7 @@ const NEUTRAL_DECISION = '--neutral';
 const INK_UTILITY_RENAMES = { body: 'default' };
 const STRENGTH_SUFFIX = '-strength';
 const TYPE_BUNDLE_RE =
-  /^var\((--weight-[\w-]+)\) var\((--size-[\w-]+)\)\/var\((--leading-[\w-]+)\) var\((--font-[\w-]+)\)$/;
+  /^(?:semi-condensed )?var\((--weight-[\w-]+)\) var\((--size-[\w-]+)\)\/var\((--leading-[\w-]+)\) var\((--font-[\w-]+)\)$/;
 const TAILWIND_LAYER_ORDER =
   '@layer theme, zyncat.reset, base, zyncat.tokens, zyncat.base, zyncat.components, components, utilities;';
 const DARK_VARIANT = "@custom-variant dark (&:where([data-polarity='dark'], [data-polarity='dark'] *));";
@@ -699,7 +699,10 @@ for (const token of inFile(TYPOGRAPHY_FILE, '--type-')) {
     `  --text-${role}--font-weight: var(${weight});`,
   );
 }
-bridgeSection('Type roles - text-<role> sets size, leading and weight; text-code wants font-code beside it', typeLines);
+bridgeSection(
+  'Type roles - text-<role> sets size, leading and weight; text-code wants font-code beside it, a heading font-head and font-stretch-semi-condensed',
+  typeLines,
+);
 
 bridgeSection(
   'Faces - font-body, font-code',

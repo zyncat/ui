@@ -4,7 +4,6 @@
   .zc-overlay-panel--sheet-bottom:has(> .zc-dialog) {
     grid-template-rows: minmax(0, 1fr);
     max-height: calc(100% - var(--space-7));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   }
   .zc-overlay-panel--sheet-bottom:has(> .zc-dialog[data-size='lg']) {
     height: 100%;

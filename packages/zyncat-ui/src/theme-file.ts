@@ -26,7 +26,7 @@ export interface Drift {
 
 export const BASELINE_VERSION = '0.15.0';
 
-export const TOKEN_HISTORY: Record<string, TokenNote> = {};
+export const TOKEN_HISTORY: Record<string, TokenNote> = { '--font-head': { since: '0.23.0' } };
 
 const ROOT_BLOCK = /^[ \t]*:root\b[^{]*\{/m;
 const STAMP = /@zyncat-ui\s+(\d+\.\d+\.\d+)/;

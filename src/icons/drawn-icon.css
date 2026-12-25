@@ -1,0 +1,26 @@
+@layer zyncat.reset, zyncat.tokens, zyncat.base, zyncat.components;
+
+@property --_drawn-icon-pick {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer zyncat.components {
+  .zc-drawn-icon {
+    overflow: visible;
+  }
+  .zc-drawn-icon__loose {
+    color: color-mix(in oklab, var(--text-accent) calc(var(--_drawn-icon-pick) * 100%), currentColor);
+    transition: --_drawn-icon-pick var(--duration-slow) var(--ease-standard);
+  }
+  .zc-drawn-icon[data-lifted='true'] .zc-drawn-icon__loose {
+    --_drawn-icon-pick: 1;
+  }
+  .zc-drawn-icon [data-k='marks'] {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .zc-drawn-icon[data-on] [data-k='marks'] {
+    color: var(--bg-surface);
+  }
+}

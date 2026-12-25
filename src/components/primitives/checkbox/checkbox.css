@@ -2,8 +2,8 @@
 
 @layer zyncat.components {
   .zc-cbx {
-    --cbx-fill: linear-gradient(180deg, var(--accent-fill), var(--accent-hover));
-    --cbx-on: var(--accent-fill);
+    --cbx-fill: var(--text-strong);
+    --cbx-on: var(--text-strong);
     --cbx-off: var(--border-strong);
     --cbx-ring: var(--ring-accent);
     --cbx-size: var(--control-box);
@@ -100,7 +100,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    color: var(--text-on-accent);
+    color: var(--bg-surface);
     pointer-events: none;
   }
   .zc-cbx__tick {
@@ -119,7 +119,7 @@
     width: 56%;
     height: 2px;
     border-radius: var(--border-hairline);
-    background: var(--text-on-accent);
+    background: var(--bg-surface);
     pointer-events: none;
     opacity: var(--cbx-dash);
     transform: scaleX(var(--cbx-dash));
@@ -154,7 +154,7 @@
   }
 
   .zc-cbx--error {
-    --cbx-fill: linear-gradient(180deg, var(--danger), var(--danger));
+    --cbx-fill: var(--danger);
     --cbx-on: var(--danger);
     --cbx-off: var(--danger);
     --cbx-ring: var(--ring-danger);
@@ -162,8 +162,6 @@
 
   .zc-cbx--disabled {
     cursor: not-allowed;
-    --cbx-fill: var(--border-strong);
-    --cbx-on: var(--border-default);
     --cbx-off: var(--border-subtle);
     & .zc-cbx__box {
       background: var(--bg-muted);

@@ -7,21 +7,20 @@
 
   .zc-alert {
     --alert-hue: var(--info);
-    --alert-fg: var(--info-text);
-    --alert-bg: var(--info-subtle);
+    --alert-fg: var(--text-strong);
+    --alert-bg: var(--bg-surface-raised);
     --alert-wash: var(--info-wash);
-    --alert-sheen: rgb(255 255 255 / calc(0.55 * var(--sheen-strength)));
 
     box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
-    background: linear-gradient(180deg, color-mix(in oklab, var(--bg-surface) 45%, var(--alert-bg)), var(--alert-bg));
-    border: var(--border-hairline) solid color-mix(in oklab, var(--alert-hue) 30%, transparent);
-    border-radius: var(--radius-lg);
-    background-origin: border-box;
-    box-shadow: inset 0 1px 0 0 var(--alert-sheen);
+    background: var(--alert-bg);
+    border-radius: var(--radius-xl);
+  }
+  .zc-alert[data-tone='info'] {
+    box-shadow: inset 0 0 0 var(--border-hairline) var(--border-default);
   }
 
   .zc-alert[data-tone='success'] {
@@ -53,8 +52,6 @@
 
   .zc-alert--banner {
     border-radius: 0;
-    border-block-start: 0;
-    border-inline: 0;
     padding-inline: var(--space-6);
   }
 
@@ -73,13 +70,14 @@
   .zc-alert__title {
     margin: 0;
     font: var(--type-label);
-    color: var(--alert-fg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-strong);
     text-wrap: pretty;
   }
   .zc-alert__desc {
     margin: var(--space-1) 0 0;
     font: var(--type-caption);
-    color: color-mix(in oklab, var(--alert-fg) 56%, var(--text-body));
+    color: var(--text-body);
     text-wrap: pretty;
   }
 
@@ -125,5 +123,18 @@
   }
   .zc-alert__close:focus-visible {
     outline: var(--focus-ring);
+  }
+
+  @media (max-width: 40rem) {
+    .zc-alert:has(.zc-alert__action) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      row-gap: var(--space-2);
+    }
+    .zc-alert:has(.zc-alert__action) .zc-alert__action {
+      grid-area: 2 / 2;
+      justify-self: start;
+      margin-inline-start: calc(var(--space-3) * -1);
+    }
   }
 }

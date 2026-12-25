@@ -79,7 +79,7 @@ const library: Options = {
     // side-effect imports in the emitted chunks resolve to a sibling file - which is
     // what lets a consumer's bundler code-split/lazy-load CSS per component. glass.css
     // is a cross-cutting utility served by the base manifest (styles.css), so skip it.
-    const cssDirs = ['src/components', 'src/motion'];
+    const cssDirs = ['src/components', 'src/motion', 'src/icons'];
     const cssFiles: { src: string; name: string }[] = [];
     for (const dir of cssDirs) {
       const found = (await readdir(dir, { recursive: true })).filter(

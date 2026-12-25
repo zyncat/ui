@@ -22,7 +22,7 @@
   .zc-txa:focus-within {
     border-color: var(--accent);
     background: var(--bg-surface);
-    outline: var(--ring-accent);
+    outline: var(--ring-field);
   }
   .zc-txa.zc-is-disabled {
     background: var(--bg-muted);
@@ -48,6 +48,8 @@
     white-space: pre-wrap;
     overflow-wrap: break-word;
     word-break: break-word;
+    unicode-bidi: plaintext;
+    text-align: start;
   }
   .zc-txa__input {
     position: relative;
@@ -64,7 +66,7 @@
     overflow: hidden;
   }
   .zc-txa__input::placeholder {
-    color: var(--text-disabled);
+    color: var(--text-subtle);
   }
   .zc-txa__input:disabled {
     color: var(--text-disabled);

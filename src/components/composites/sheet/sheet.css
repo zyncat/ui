@@ -39,10 +39,8 @@
     color: var(--text-body);
     box-shadow: var(--shadow-xl);
   }
-  .zc-overlay-panel--sheet-right {
-    border-inline-start: var(--border-hairline) solid var(--border-default);
-  }
   .zc-overlay-panel--sheet-bottom {
-    border-block-start: var(--border-hairline) solid var(--border-default);
+    border-start-start-radius: var(--radius-2xl);
+    border-start-end-radius: var(--radius-2xl);
   }
 }

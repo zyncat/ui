@@ -37,7 +37,7 @@
 
     font-family: var(--font-body);
     font-size: var(--size-body);
-    font-weight: var(--weight-medium);
+    font-weight: 550;
     line-height: 1;
     letter-spacing: var(--tracking-normal);
     white-space: nowrap;
@@ -114,6 +114,7 @@
 
   .zc-btn--primary {
     color: var(--text-on-accent);
+    font-weight: var(--weight-semibold);
     --btn-grad-a: var(--accent-fill);
     --btn-grad-b: color-mix(in oklab, var(--accent-hover) 70%, var(--accent-active));
     background-image: linear-gradient(180deg, var(--btn-grad-a) 0%, var(--btn-grad-a) 38%, var(--btn-grad-b) 100%);
@@ -136,26 +137,13 @@
 
   .zc-btn--secondary {
     color: var(--text-body);
-    --btn-face-lit: color-mix(in oklab, rgb(255 255 255) 2%, var(--bg-surface));
-    --btn-face-shade: color-mix(in oklab, rgb(var(--shadow-rgb)) 1.5%, var(--bg-surface));
-    --btn-grad-a: var(--btn-face-lit);
-    --btn-grad-b: var(--btn-face-shade);
-    background-image: linear-gradient(180deg, var(--btn-grad-a), var(--btn-grad-b));
+    background-color: var(--bg-surface);
     border-color: var(--border-default);
-    --btn-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / calc(0.2 * var(--sheen-strength))),
-      inset 0 -1px 0 0 rgb(var(--shadow-rgb) / 0.015);
+    --btn-shadow: 0 1px 1px rgb(var(--shadow-rgb) / 0.05);
   }
   .zc-btn--secondary:hover:not(:disabled):not(.zc-is-loading) {
     color: var(--text-strong);
-    --btn-grad-a: color-mix(in oklab, var(--text-secondary) 3%, var(--btn-face-lit));
-    --btn-grad-b: color-mix(in oklab, var(--text-secondary) 3%, var(--btn-face-shade));
-  }
-  .zc-btn--secondary:active:not(:disabled):not(.zc-is-loading),
-  .zc-btn--secondary[data-pressed]:not(:disabled):not(.zc-is-loading) {
-    --btn-grad-a: color-mix(in oklab, var(--text-secondary) 5%, var(--btn-face-lit));
-    --btn-grad-b: color-mix(in oklab, var(--text-secondary) 5%, var(--btn-face-shade));
-    --btn-shadow: inset 0 1px 2px 0 rgb(var(--shadow-rgb) / 0.06);
+    background-color: color-mix(in oklab, var(--text-strong) 3.5%, var(--bg-surface));
   }
 
   .zc-btn--ghost {
@@ -220,7 +208,6 @@
     background: none;
     --btn-shadow: none;
     --btn-press-scale: 1;
-    font-weight: var(--weight-medium);
   }
   .zc-btn--link:hover:not(:disabled):not(.zc-is-loading) {
     color: var(--accent-active);
@@ -243,24 +230,17 @@
   .zc-btn:disabled:not([data-pressed]) {
     transform: none;
   }
-  .zc-btn--primary:disabled {
-    --btn-grad-a: var(--accent-disabled);
-    --btn-grad-b: var(--accent-disabled);
-    color: var(--text-on-accent);
+  .zc-btn:is(.zc-btn--primary, .zc-btn--danger):disabled {
     --btn-shadow: none;
   }
-  .zc-btn--danger:disabled {
-    --btn-grad-a: var(--danger-disabled);
-    --btn-grad-b: var(--danger-disabled);
-    color: var(--text-on-accent);
-    --btn-shadow: none;
+  .zc-btn:is(.zc-btn--primary, .zc-btn--danger):disabled:not(.zc-is-loading) {
+    --btn-grad-a: var(--bg-muted);
+    --btn-grad-b: var(--bg-muted);
+    color: var(--text-disabled);
   }
   .zc-btn--secondary:disabled {
     color: var(--text-disabled);
-    --btn-grad-a: var(--bg-subtle);
-    --btn-grad-b: var(--bg-subtle);
     border-color: var(--border-subtle);
-    --btn-shadow: none;
   }
   .zc-btn--ghost:disabled {
     color: var(--text-disabled);
@@ -279,6 +259,24 @@
     top: 50%;
     left: 50%;
     translate: -50% -50%;
+  }
+
+  @media (pointer: coarse) {
+    .zc-btn--link::after {
+      content: '';
+      position: absolute;
+      inset: -0.875rem -0.5rem;
+    }
+  }
+
+  @media (hover: none) {
+    .zc-btn.zc-btn--ghost:hover:not([data-pressed], :active, :disabled, .zc-is-loading)::before {
+      opacity: 0;
+      transform: scale(0.75);
+    }
+    .zc-btn.zc-btn--secondary:hover:not([data-pressed], :active, :disabled, .zc-is-loading) {
+      background-color: var(--bg-surface);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

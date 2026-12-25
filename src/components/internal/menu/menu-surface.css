@@ -12,15 +12,15 @@
     padding: var(--space-1);
     padding-block-end: 0;
     background: var(--bg-surface-raised);
-    border: var(--border-hairline) solid var(--border-default);
-    border-radius: var(--radius-lg);
+    border: var(--border-hairline) solid var(--border-subtle);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
     outline: none;
     font-family: var(--font-body);
     --menu-floor: 11rem;
     --menu-rail-width: 2px;
     --menu-rail-length: var(--icon-sm);
-    --menu-row-padding: var(--space-1);
+    --menu-row-padding: var(--space-2);
     --menu-row-padding-desc: var(--space-2);
     --menu-row-inline: var(--space-3);
     --menu-row-label-size: var(--size-body);
@@ -31,10 +31,7 @@
   }
 
   .zc-menu-surface:where([data-highlight='accent']) {
-    --menu-glide-fill: var(--accent-wash);
-    --menu-glide-rail: var(--accent);
-    --menu-active-ink: var(--text-accent);
-    --menu-active-icon: var(--text-accent);
+    --menu-active-icon: var(--text-strong);
   }
 
   .zc-menu-surface[data-align='start'] {
@@ -90,7 +87,7 @@
   }
 
   .zc-menu-scroller {
-    max-height: var(--menu-max-height, 16.5rem);
+    max-height: var(--menu-max-height, min(22rem, 60vh));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
@@ -102,7 +99,7 @@
   }
 
   .zc-menu-surface[data-size='sm'] {
-    --menu-row-padding: calc(var(--space-1) / 2);
+    --menu-row-padding: calc(var(--space-1) * 1.5);
     --menu-row-padding-desc: var(--space-1);
     --menu-row-inline: var(--space-2);
     --menu-row-label-size: var(--size-caption);
@@ -110,7 +107,6 @@
     --menu-row-desc-type: var(--type-micro);
   }
   .zc-menu-surface[data-size='lg'] {
-    --menu-row-padding: var(--space-2);
     --menu-row-padding-desc: var(--space-3);
     --menu-row-inline: var(--space-4);
   }
@@ -126,10 +122,10 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
     padding: var(--menu-row-padding) var(--menu-row-inline);
     margin-block-end: var(--menu-row-gap, var(--space-1));
-    border-radius: var(--radius-sm);
+    border-radius: calc(var(--radius-xl) - var(--space-1));
     cursor: pointer;
     user-select: none;
     outline: none;
@@ -154,13 +150,13 @@
     display: inline-flex;
     align-items: center;
     flex: 0 0 auto;
-    font-size: var(--icon-sm);
+    font-size: var(--icon-md);
     color: var(--text-muted);
   }
   .zc-menu-row__icon > svg,
   .zc-menu-row__icon > img {
-    width: var(--icon-sm);
-    height: var(--icon-sm);
+    width: var(--icon-md);
+    height: var(--icon-md);
     display: block;
   }
   .zc-menu-row__text {
@@ -173,25 +169,26 @@
   .zc-menu-row__label {
     font-size: var(--menu-row-label-size);
     line-height: var(--menu-row-label-leading);
-    font-weight: var(--menu-row-weight, var(--weight-medium));
+    font-weight: var(--menu-row-weight, 450);
+    unicode-bidi: plaintext;
+    text-align: left;
+    white-space: nowrap;
   }
   .zc-menu-row__desc {
     font: var(--menu-row-desc-type);
     color: var(--text-subtle);
+    text-wrap: pretty;
   }
   .zc-menu-row__label,
   .zc-menu-row__desc {
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .zc-menu-group-label {
     padding-block: var(--menu-group-label-pad-block);
     padding-inline: var(--menu-row-inline);
     font: var(--type-micro);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-caps);
     color: var(--text-subtle);
   }
 
@@ -200,7 +197,7 @@
     top: 0;
     left: 0;
     z-index: 0;
-    border-radius: var(--radius-sm);
+    border-radius: calc(var(--radius-xl) - var(--space-1));
     background: var(--menu-glide-fill, var(--neutral-wash));
     pointer-events: none;
     transition: background-color var(--duration-fast) var(--ease-standard);
@@ -215,7 +212,7 @@
     height: var(--menu-rail-length);
     translate: 0 -50%;
     border-radius: 0 var(--radius-full) var(--radius-full) 0;
-    background: var(--menu-glide-rail, var(--accent));
+    background: var(--menu-glide-rail, var(--text-strong));
     transition: background-color var(--duration-fast) var(--ease-standard);
   }
 }

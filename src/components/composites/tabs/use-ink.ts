@@ -52,6 +52,7 @@ export function useInk(listRef: RefObject<HTMLDivElement | null>, value: string 
       }
     }
     placedRef.current = true;
+    list.dataset.inked = '';
   };
 
   const syncEdges = useScrollEdges(listRef, (edges, el) => {

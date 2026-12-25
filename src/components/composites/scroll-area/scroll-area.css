@@ -16,15 +16,48 @@
     --scroll-area-fade: var(--space-7);
     --scroll-area-gap: var(--space-3);
     --scroll-area-depth: 0.86;
-    --_scroll-area-dir: to bottom;
     position: relative;
     display: flex;
     min-width: 0;
     min-height: 0;
     border-radius: var(--radius-md);
   }
-  .zc-scroll-area--x {
-    --_scroll-area-dir: to right;
+  .zc-scroll-area::before,
+  .zc-scroll-area::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    height: var(--scroll-area-fade);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+  .zc-scroll-area::before {
+    top: 0;
+    background: linear-gradient(to top, transparent, var(--scroll-area-ground, var(--bg-surface)));
+  }
+  .zc-scroll-area::after {
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent, var(--scroll-area-ground, var(--bg-surface)));
+  }
+  .zc-scroll-area--x::before,
+  .zc-scroll-area--x::after {
+    inset-block: 0;
+    width: var(--scroll-area-fade);
+    height: auto;
+  }
+  .zc-scroll-area--x::before {
+    right: auto;
+    background: linear-gradient(to left, transparent, var(--scroll-area-ground, var(--bg-surface)));
+  }
+  .zc-scroll-area--x::after {
+    left: auto;
+    background: linear-gradient(to right, transparent, var(--scroll-area-ground, var(--bg-surface)));
+  }
+  .zc-scroll-area:has(> .zc-scroll-area__viewport[data-edges~='start'])::before,
+  .zc-scroll-area:has(> .zc-scroll-area__viewport[data-edges~='end'])::after {
+    opacity: 1;
   }
   .zc-scroll-area:has(> .zc-scroll-area__viewport:focus-visible) {
     outline: var(--ring-accent);
@@ -38,13 +71,6 @@
     scroll-padding-inline: var(--_scroll-area-from) var(--_scroll-area-to);
     scrollbar-width: none;
     outline: none;
-    mask-image: linear-gradient(
-      var(--_scroll-area-dir),
-      transparent,
-      black var(--_scroll-area-from),
-      black calc(100% - var(--_scroll-area-to)),
-      transparent
-    );
     transition:
       --_scroll-area-from var(--duration-base) var(--ease-standard),
       --_scroll-area-to var(--duration-base) var(--ease-standard);
@@ -78,6 +104,7 @@
   .zc-scroll-area__door {
     --_scroll-area-nudge: calc(var(--space-2) * -1);
     position: absolute;
+    z-index: 3;
     inset-block: 0;
     left: 0;
     display: flex;

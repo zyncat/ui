@@ -26,6 +26,7 @@ export const EXPLICIT_ENTRIES = {
   'motion-devtools': 'src/components/dev/MotionDevtools.tsx',
   glide: 'src/motion/glide.tsx',
   theme: 'src/tokens/theme.tsx',
+  icon: 'src/icons/icon.ts',
 };
 
 export function toKebab(name) {

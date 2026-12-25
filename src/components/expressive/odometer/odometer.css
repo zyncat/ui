@@ -11,20 +11,21 @@
     --_odometer-cell: 1em;
     --_odometer-digit: 1ch;
     /* Space between digit columns. */
-    --odometer-gap: 0.02em;
+    --odometer-gap: 0em;
     /* Digit ink. */
-    --odometer-ink: var(--text-strong);
+    --odometer-ink: currentColor;
     /* The thousands separator. */
-    --odometer-separator-ink: var(--text-muted);
+    --odometer-separator-ink: currentColor;
     /* Digit size. */
-    --odometer-size: var(--size-display);
+    --odometer-size: 1em;
     /* Digit weight. */
-    --odometer-weight: var(--weight-medium);
+    --odometer-weight: var(--weight-heading);
 
     position: relative;
     display: inline-flex;
     align-items: center;
-    font-family: var(--font-body);
+    font-family: var(--font-head);
+    font-stretch: semi-condensed;
     font-size: var(--odometer-size);
     font-weight: var(--odometer-weight);
     font-variant-numeric: tabular-nums;
@@ -58,7 +59,6 @@
     white-space: pre;
     text-align: center;
     line-height: var(--_odometer-cell);
-    will-change: translate;
   }
 
   .zc-odometer__separator {

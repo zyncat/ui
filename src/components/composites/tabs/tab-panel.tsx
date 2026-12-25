@@ -8,18 +8,16 @@ import { resolveMotionTiming } from '../../../motion/motion-timing';
 import { type DisableableAnimation } from '../../../motion/timing';
 import { cx } from '../../internal/utils/cx';
 
-const TABS_ENTER_X = 20;
-
 interface TabPanelOwnProps {
   /** The active tab's value - changing it cuts to the new content. */
   tab: string;
   /** Same `name` as the paired Tabs - wires role/id/aria-labelledby. */
   name?: string;
-  /** Direction of travel from Tabs' onChange; 0 = plain fade. */
+  /** @deprecated The content settles in place whichever way the tabs move, so this is ignored. */
   dir?: -1 | 0 | 1;
-  /** Panel content - only this inner node animates in on `tab` change; the root chrome stays static. */
+  /** Panel content - each direct child settles in as it mounts; the root chrome stays static. */
   children?: ReactNode;
-  /** Entrance timing for the inner content - motion tokens only, or `null` to disable.
+  /** Timing of the panel growing to its new content - motion tokens only, or `null` to disable.
    *  @default duration 'base' + ease 'entrance' */
   animation?: DisableableAnimation;
   /** Extra class(es) merged onto the root. */
@@ -38,7 +36,7 @@ const TABPANEL_TIMING = {
   close: { duration: 'base', ease: 'entrance' },
 } as const;
 
-export function TabPanel({ tab, name, dir = 0, className = '', style, children, animation, htmlProps }: TabPanelProps) {
+export function TabPanel({ tab, name, className = '', style, children, animation, htmlProps }: TabPanelProps) {
   const panelRef = useRef<HTMLElement>(null);
   const enter = resolveMotionTiming(animation, TABPANEL_TIMING, panelRef.current).open;
 
@@ -55,9 +53,7 @@ export function TabPanel({ tab, name, dir = 0, className = '', style, children, 
       style={style}
       {...htmlProps}
     >
-      <Motion className="zc-tab-panel__inner" animate={{ x: [dir * TABS_ENTER_X, 0], timing: enter }} deps={[tab]}>
-        {children}
-      </Motion>
+      {children}
     </Motion>
   );
 }

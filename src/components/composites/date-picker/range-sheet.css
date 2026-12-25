@@ -1,9 +1,6 @@
 @layer zyncat.reset, zyncat.tokens, zyncat.base, zyncat.components;
 
 @layer zyncat.components {
-  .zc-overlay-panel--sheet-bottom:has(> .zc-drp--sheet) {
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  }
   .zc-overlay-panel--sheet-bottom[data-drag] > .zc-drp--sheet::before {
     content: '';
     position: absolute;
@@ -22,7 +19,6 @@
     flex-direction: column;
     background: none;
     border: 0;
-    border-radius: inherit;
     box-shadow: none;
   }
 

@@ -10,39 +10,39 @@
  */
 /** Surfaces - the canvas, cards, fills and the overlay scrim. */
 export interface ColorBgTokens {
-  /** `--bg-app` - Canvas, cards and panels share the top of the ramp, separated by hairlines rather than tint. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
+  /** `--bg-app`. Default: `oklch(from var(--neutral) 0.96 0.0103 calc(h - 8))`. Dark: `oklch(from var(--neutral) 0.17 0.012 h)`. */
   app?: string | number;
-  /** `--bg-surface`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
+  /** `--bg-surface`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.215 0.012 h)`. */
   surface?: string | number;
-  /** `--bg-surface-raised`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.195 0.007 h)`. */
+  /** `--bg-surface-raised`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.245 0.013 h)`. */
   surfaceRaised?: string | number;
-  /** `--bg-subtle`. Default: `var(--gray-50)`. Dark: `oklch(from var(--neutral) 0.154 0.006 h)`. */
+  /** `--bg-subtle`. Default: `oklch(from var(--neutral) 0.984 0.0021 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.19 0.012 h)`. */
   subtle?: string | number;
-  /** `--bg-muted`. Default: `var(--gray-100)`. Dark: `oklch(from var(--neutral) 0.14 0.007 h)`. */
+  /** `--bg-muted`. Default: `oklch(from var(--neutral) 0.965 0.0032 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.265 0.013 h)`. */
   muted?: string | number;
-  /** `--bg-inset`. Default: `var(--gray-150)`. Dark: `oklch(from var(--neutral) 0.124 0.007 h)`. */
+  /** `--bg-inset`. Default: `oklch(from var(--neutral) 0.921 0.0054 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.31 0.014 h)`. */
   inset?: string | number;
-  /** `--bg-overlay`. Default: `color-mix(in oklab, var(--gray-900) 44%, transparent)`. Dark: `oklch(from var(--neutral) 0.06 0.004 h / 0.64)`. */
+  /** `--bg-overlay`. Default: `rgb(var(--shadow-rgb) / 0.38)`. Dark: `oklch(from var(--neutral) 0.06 0.004 h / 0.64)`. */
   overlay?: string | number;
-  /** `--bg-hover` - Stripe's slate rung at the alpha that lands its hover face exactly on the canvas: translucent, so a tinted surface still shows through instead of being covered. Held at the ramp's distance from --neutral, so a retint carries the hover with it. Default: `oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.246)`. Dark: `color-mix(in oklab, var(--text-secondary) 6%, transparent)`. */
+  /** `--bg-hover`. Default: `rgb(var(--shadow-rgb) / 0.05)`. Dark: `color-mix(in oklab, var(--text-secondary) 6%, transparent)`. */
   hover?: string | number;
-  /** `--bg-press`. Default: `oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.291)`. Dark: `color-mix(in oklab, var(--text-secondary) 10%, transparent)`. */
+  /** `--bg-press`. Default: `rgb(var(--shadow-rgb) / 0.08)`. Dark: `color-mix(in oklab, var(--text-secondary) 10%, transparent)`. */
   press?: string | number;
 }
 
 /** Ink, from strong to disabled, and the faces on a fill. */
 export interface ColorTextTokens {
-  /** `--text-strong`. Default: `var(--gray-950)`. Dark: `oklch(from var(--neutral) 0.975 0.003 h)`. */
+  /** `--text-strong`. Default: `oklch(from var(--neutral) 0.229 0.0218 calc(h + 9))`. Dark: `oklch(from var(--neutral) 0.975 0.003 h)`. */
   strong?: string | number;
-  /** `--text-body`. Default: `var(--gray-800)`. Dark: `oklch(from var(--neutral) 0.91 0.005 h)`. */
+  /** `--text-body`. Default: `oklch(from var(--neutral) 0.346 0.0378 calc(h + 3))`. Dark: `oklch(from var(--neutral) 0.91 0.005 h)`. */
   body?: string | number;
-  /** `--text-secondary`. Default: `var(--gray-700)`. Dark: `oklch(from var(--neutral) 0.82 0.007 h)`. */
+  /** `--text-secondary`. Default: `oklch(from var(--neutral) 0.408 0.0333 calc(h + 2))`. Dark: `oklch(from var(--neutral) 0.82 0.007 h)`. */
   secondary?: string | number;
-  /** `--text-muted`. Default: `var(--gray-600)`. Dark: `oklch(from var(--neutral) 0.72 0.01 h)`. */
+  /** `--text-muted`. Default: `oklch(from var(--neutral) 0.468 0.0295 calc(h + 2))`. Dark: `oklch(from var(--neutral) 0.72 0.01 h)`. */
   muted?: string | number;
-  /** `--text-subtle`. Default: `var(--gray-500)`. Dark: `oklch(from var(--neutral) 0.62 0.012 h)`. */
+  /** `--text-subtle`. Default: `oklch(from var(--neutral) 0.509 0.0259 h)`. Dark: `oklch(from var(--neutral) 0.62 0.012 h)`. */
   subtle?: string | number;
-  /** `--text-disabled`. Default: `var(--gray-400)`. Dark: `oklch(from var(--neutral) 0.49 0.012 h)`. */
+  /** `--text-disabled`. Default: `oklch(from var(--neutral) 0.694 0.0211 calc(h - 1))`. Dark: `oklch(from var(--neutral) 0.49 0.012 h)`. */
   disabled?: string | number;
   /** `--text-inverse` - The ink on a strong-ink fill - the canvas colour in either polarity. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
   inverse?: string | number;
@@ -50,25 +50,25 @@ export interface ColorTextTokens {
 
 /** Hairlines, from subtle to strong. */
 export interface ColorBorderTokens {
-  /** `--border-subtle` - One rung lighter than the ink roles: Stripe hangs its hairline on gray-150, not gray-200. Default: `var(--gray-100)`. Dark: `oklch(from var(--neutral) 0.265 0.008 h)`. */
+  /** `--border-subtle`. Default: `oklch(from var(--neutral) 0.946 0.0079 calc(h - 5))`. Dark: `oklch(from var(--neutral) 0.265 0.008 h)`. */
   subtle?: string | number;
-  /** `--border-default`. Default: `var(--gray-150)`. Dark: `oklch(from var(--neutral) 0.315 0.009 h)`. */
+  /** `--border-default`. Default: `oklch(from var(--neutral) 0.901 0.0115 calc(h - 6))`. Dark: `oklch(from var(--neutral) 0.315 0.009 h)`. */
   default?: string | number;
-  /** `--border-strong`. Default: `var(--gray-200)`. Dark: `oklch(from var(--neutral) 0.4 0.011 h)`. */
+  /** `--border-strong`. Default: `oklch(from var(--neutral) 0.807 0.0184 calc(h - 3))`. Dark: `oklch(from var(--neutral) 0.4 0.011 h)`. */
   strong?: string | number;
 }
 
 /** The hues, and the neutral roles a light or dark theme sets directly. */
 export interface ColorTokens {
-  /** `--accent` - The brand hue - hover, active, lift, subtle, border, wash, the focus ring and info follow. Default: `oklch(0.7 0.118 198)`. */
+  /** `--accent` - The brand hue - hover, active, lift, subtle, border, wash, the focus ring and info follow. Default: `oklch(0.555 0.092 190)`. */
   accent?: string | number;
-  /** `--neutral` - The middle of the gray ramp - every rung holds its hue distance from this one, so moving it retints the whole ramp. Stripe's gray-500 lightness and chroma over the accent's hue, so the grays carry the brand temperature; give it a literal hue for a ramp that does not follow. Default: `oklch(from var(--accent) 0.553 0.031 h)`. */
+  /** `--neutral` - The middle of the gray ramp - every rung and every neutral role holds its hue distance from this one, so moving it retints them all. Point it at --accent to share the brand temperature. Default: `oklch(0.505 0.026 182)`. */
   neutral?: string | number;
-  /** `--success` - Positive status - its subtle, text and wash follow. Default: `oklch(0.548 0.122 152)`. */
+  /** `--success` - Positive status - its subtle, text and wash follow. Default: `oklch(0.56 0.115 158)`. */
   success?: string | number;
-  /** `--warning` - Caution - its subtle, text and wash follow. Default: `oklch(0.7 0.142 75)`. */
+  /** `--warning` - Caution - its subtle, text and wash follow. Default: `oklch(0.72 0.135 72)`. */
   warning?: string | number;
-  /** `--danger` - Destructive actions and errors - the danger button ladder, ring, subtle, text and wash follow. Default: `oklch(0.545 0.196 27)`. */
+  /** `--danger` - Destructive actions and errors - the danger button ladder, ring, subtle, text and wash follow. Default: `oklch(0.56 0.19 27)`. */
   danger?: string | number;
   /** Surfaces - the canvas, cards, fills and the overlay scrim. */
   bg?: ColorBgTokens;
@@ -82,6 +82,8 @@ export interface ColorTokens {
 export interface TypeFontTokens {
   /** `--font-body` - The body face - every --type-* bundle follows. The package loads no webfont; point this at yours. Default: `system-ui, -apple-system, 'Segoe UI', sans-serif`. */
   body?: string | number;
+  /** `--font-head` - The heading face - titles, headings, initials and rolling figures follow. Default: `var(--font-body)`. */
+  head?: string | number;
   /** `--font-code` - The code face - --type-code follows. The package loads no webfont; point this at yours. Default: `ui-monospace, 'SF Mono', 'Menlo', monospace`. */
   code?: string | number;
 }
@@ -94,7 +96,7 @@ export interface TypeTokens {
 
 /** Roundness. */
 export interface ShapeTokens {
-  /** `--radius` - Roundness - every --radius-<step> is a fixed ratio of it, 0 squaring every corner. Default: `0.5rem`. */
+  /** `--radius` - Roundness - every --radius-<step> is a fixed ratio of it, 0 squaring every corner. Default: `0.875rem`. */
   radius?: string | number;
 }
 
@@ -288,15 +290,15 @@ export interface MorphingTextTokens {
 
 /** The scoped properties Odometer publishes as its theming contract. */
 export interface OdometerTokens {
-  /** `--odometer-gap` - Space between digit columns. Default: `0.02em`. */
+  /** `--odometer-gap` - Space between digit columns. Default: `0em`. */
   gap?: string | number;
-  /** `--odometer-ink` - Digit ink. Default: `var(--text-strong)`. */
+  /** `--odometer-ink` - Digit ink. Default: `currentColor`. */
   ink?: string | number;
-  /** `--odometer-separator-ink` - The thousands separator. Default: `var(--text-muted)`. */
+  /** `--odometer-separator-ink` - The thousands separator. Default: `currentColor`. */
   separatorInk?: string | number;
-  /** `--odometer-size` - Digit size. Default: `var(--size-display)`. */
+  /** `--odometer-size` - Digit size. Default: `1em`. */
   size?: string | number;
-  /** `--odometer-weight` - Digit weight. Default: `var(--weight-medium)`. */
+  /** `--odometer-weight` - Digit weight. Default: `var(--weight-heading)`. */
   weight?: string | number;
 }
 
@@ -415,20 +417,22 @@ export interface ComponentTokens {
  * `custom` in a theme and behind the `style` prop of every component.
  */
 export interface TokenProperties {
-  /** `--accent` - The brand hue - hover, active, lift, subtle, border, wash, the focus ring and info follow. Default: `oklch(0.7 0.118 198)`. */
+  /** `--accent` - The brand hue - hover, active, lift, subtle, border, wash, the focus ring and info follow. Default: `oklch(0.555 0.092 190)`. */
   '--accent'?: string | number;
-  /** `--success` - Positive status - its subtle, text and wash follow. Default: `oklch(0.548 0.122 152)`. */
+  /** `--success` - Positive status - its subtle, text and wash follow. Default: `oklch(0.56 0.115 158)`. */
   '--success'?: string | number;
-  /** `--warning` - Caution - its subtle, text and wash follow. Default: `oklch(0.7 0.142 75)`. */
+  /** `--warning` - Caution - its subtle, text and wash follow. Default: `oklch(0.72 0.135 72)`. */
   '--warning'?: string | number;
-  /** `--danger` - Destructive actions and errors - the danger button ladder, ring, subtle, text and wash follow. Default: `oklch(0.545 0.196 27)`. */
+  /** `--danger` - Destructive actions and errors - the danger button ladder, ring, subtle, text and wash follow. Default: `oklch(0.56 0.19 27)`. */
   '--danger'?: string | number;
-  /** `--neutral` - The middle of the gray ramp - every rung holds its hue distance from this one, so moving it retints the whole ramp. Stripe's gray-500 lightness and chroma over the accent's hue, so the grays carry the brand temperature; give it a literal hue for a ramp that does not follow. Default: `oklch(from var(--accent) 0.553 0.031 h)`. */
+  /** `--neutral` - The middle of the gray ramp - every rung and every neutral role holds its hue distance from this one, so moving it retints them all. Point it at --accent to share the brand temperature. Default: `oklch(0.505 0.026 182)`. */
   '--neutral'?: string | number;
-  /** `--radius` - Roundness - every --radius-<step> is a fixed ratio of it, 0 squaring every corner. Default: `0.5rem`. */
+  /** `--radius` - Roundness - every --radius-<step> is a fixed ratio of it, 0 squaring every corner. Default: `0.875rem`. */
   '--radius'?: string | number;
   /** `--font-body` - The body face - every --type-* bundle follows. The package loads no webfont; point this at yours. Default: `system-ui, -apple-system, 'Segoe UI', sans-serif`. */
   '--font-body'?: string | number;
+  /** `--font-head` - The heading face - titles, headings, initials and rolling figures follow. Default: `var(--font-body)`. */
+  '--font-head'?: string | number;
   /** `--font-code` - The code face - --type-code follows. The package loads no webfont; point this at yours. Default: `ui-monospace, 'SF Mono', 'Menlo', monospace`. */
   '--font-code'?: string | number;
   /** `--gray-0` - Stripe's neutral ramp, rung for rung: --neutral is its midpoint, and every step holds that hue's distance from it, so a new --neutral carries the whole ramp with it. The top rung is pure white - the only rung Stripe leaves untinted. Default: `oklch(from var(--neutral) 1 0 h)`. Re-derived on every theme root. */
@@ -457,69 +461,73 @@ export interface TokenProperties {
   '--gray-900'?: string | number;
   /** `--gray-950`. Default: `oklch(from var(--neutral) 0.181 0.0185 calc(h + 19.2))`. Re-derived on every theme root. */
   '--gray-950'?: string | number;
-  /** `--shadow-rgb` - Cool near-black on the white canvas. Default: `16 17 26`. Dark: `0 0 0`. */
+  /** `--shadow-rgb`. Default: `16 32 31`. Dark: `0 0 0`. */
   '--shadow-rgb'?: string | number;
+  /** `--paper`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.34 0.012 h)`. */
+  '--paper'?: string | number;
   /** `--weight-regular`. Default: `400`. */
   '--weight-regular'?: string | number;
   /** `--weight-medium`. Default: `500`. */
   '--weight-medium'?: string | number;
   /** `--weight-semibold`. Default: `600`. */
   '--weight-semibold'?: string | number;
-  /** `--size-micro`. Default: `0.75rem`. */
+  /** `--weight-heading`. Default: `750`. */
+  '--weight-heading'?: string | number;
+  /** `--size-micro`. Default: `0.8125rem`. */
   '--size-micro'?: string | number;
-  /** `--size-caption`. Default: `0.8125rem`. */
+  /** `--size-caption`. Default: `0.875rem`. */
   '--size-caption'?: string | number;
-  /** `--size-body`. Default: `0.875rem`. */
+  /** `--size-body`. Default: `0.9375rem`. */
   '--size-body'?: string | number;
-  /** `--size-body-lg`. Default: `1rem`. */
+  /** `--size-body-lg`. Default: `1.0625rem`. */
   '--size-body-lg'?: string | number;
-  /** `--size-heading`. Default: `1.125rem`. */
+  /** `--size-heading`. Default: `1.25rem`. */
   '--size-heading'?: string | number;
-  /** `--size-title`. Default: `1.3125rem`. */
+  /** `--size-title`. Default: `1.5rem`. */
   '--size-title'?: string | number;
-  /** `--size-title-lg`. Default: `1.625rem`. */
+  /** `--size-title-lg`. Default: `1.9375rem`. */
   '--size-title-lg'?: string | number;
-  /** `--size-display`. Default: `2rem`. */
+  /** `--size-display`. Default: `2.375rem`. */
   '--size-display'?: string | number;
-  /** `--size-display-lg`. Default: `2.5rem`. */
+  /** `--size-display-lg`. Default: `3rem`. */
   '--size-display-lg'?: string | number;
-  /** `--leading-micro`. Default: `1rem`. */
+  /** `--leading-micro`. Default: `1.125rem`. */
   '--leading-micro'?: string | number;
-  /** `--leading-caption`. Default: `1.125rem`. */
+  /** `--leading-caption`. Default: `1.25rem`. */
   '--leading-caption'?: string | number;
-  /** `--leading-body`. Default: `1.375rem`. */
+  /** `--leading-body`. Default: `1.4375rem`. */
   '--leading-body'?: string | number;
-  /** `--leading-body-lg`. Default: `1.625rem`. */
+  /** `--leading-body-lg`. Default: `1.6875rem`. */
   '--leading-body-lg'?: string | number;
-  /** `--leading-heading`. Default: `1.625rem`. */
+  /** `--leading-heading`. Default: `1.5rem`. */
   '--leading-heading'?: string | number;
   /** `--leading-title`. Default: `1.75rem`. */
   '--leading-title'?: string | number;
-  /** `--leading-title-lg`. Default: `2rem`. */
+  /** `--leading-title-lg`. Default: `2.1875rem`. */
   '--leading-title-lg'?: string | number;
-  /** `--leading-display`. Default: `2.375rem`. */
+  /** `--leading-display`. Default: `2.5rem`. */
   '--leading-display'?: string | number;
-  /** `--leading-display-lg`. Default: `2.875rem`. */
+  /** `--leading-display-lg`. Default: `3.125rem`. */
   '--leading-display-lg'?: string | number;
   /** `--measure-floating` - Line-length cap for floating text - tooltip, toast, popover hints. Default: `36ch`. */
   '--measure-floating'?: string | number;
-  /** `--tracking-caps`. Default: `0.04em`. */
+  /** `--tracking-caps`. Default: `0em`. */
   '--tracking-caps'?: string | number;
   /** `--tracking-normal`. Default: `0em`. */
   '--tracking-normal'?: string | number;
-  /** `--tracking-tight`. Default: `-0.011em`. */
+  /** `--tracking-tight`. Default: `-0.006em`. */
   '--tracking-tight'?: string | number;
-  /** `--tracking-display`. Default: `-0.021em`. */
+  /** `--tracking-display`. Default: `-0.012em`. */
   '--tracking-display'?: string | number;
-  /** `--type-display-lg` - Size, leading, weight and tracking pre-composed - reach for these first. Default: `var(--weight-semibold) var(--size-display-lg)/var(--leading-display-lg) var(--font-body)`. Re-derived on every theme root. */
+  /** `--type-display-lg` - Size, leading, weight and tracking pre-composed - reach for these first. Default: `semi-condensed var(--weight-heading) var(--size-display-lg)/var(--leading-display-lg) var(--font-head)`. Re-derived on every theme root. */
   '--type-display-lg'?: string | number;
-  /** `--type-display`. Default: `var(--weight-semibold) var(--size-display)/var(--leading-display) var(--font-body)`. Re-derived on every theme root. */
+  /** `--type-display`. Default: `semi-condensed var(--weight-heading) var(--size-display)/var(--leading-display) var(--font-head)`. Re-derived on every theme root. */
   '--type-display'?: string | number;
-  /** `--type-title-lg`. Default: `var(--weight-semibold) var(--size-title-lg)/var(--leading-title-lg) var(--font-body)`. Re-derived on every theme root. */
+  /** `--type-title-lg`. Default: `semi-condensed var(--weight-heading) var(--size-title-lg)/var(--leading-title-lg) var(--font-head)`. Re-derived on every theme root. */
   '--type-title-lg'?: string | number;
-  /** `--type-title`. Default: `var(--weight-semibold) var(--size-title)/var(--leading-title) var(--font-body)`. Re-derived on every theme root. */
+  /** `--type-title`. Default: `semi-condensed var(--weight-heading) var(--size-title)/var(--leading-title) var(--font-head)`. Re-derived on every theme root. */
   '--type-title'?: string | number;
-  /** `--type-heading`. Default: `var(--weight-semibold) var(--size-heading)/var(--leading-heading) var(--font-body)`. Re-derived on every theme root. */
+  /** `--type-heading`. Default: `semi-condensed var(--weight-heading) var(--size-heading)/var(--leading-heading) var(--font-head)`. Re-derived on every theme root. */
   '--type-heading'?: string | number;
   /** `--type-body-lg`. Default: `var(--weight-regular) var(--size-body-lg)/var(--leading-body-lg) var(--font-body)`. Re-derived on every theme root. */
   '--type-body-lg'?: string | number;
@@ -557,15 +565,15 @@ export interface TokenProperties {
   '--space-10'?: string | number;
   /** `--measure-prose`. Default: `38rem`. */
   '--measure-prose'?: string | number;
-  /** `--control-height-xs` - 28px - the dense step for toolbars; a control opts in to it. Default: `1.75rem`. */
+  /** `--control-height-xs` - 30px - the dense step for toolbars; a control opts in to it. Default: `1.875rem`. */
   '--control-height-xs'?: string | number;
-  /** `--control-height-sm` - 32px. Default: `2rem`. */
+  /** `--control-height-sm` - 34px. Default: `2.125rem`. */
   '--control-height-sm'?: string | number;
-  /** `--control-height` - 36px. Default: `2.25rem`. */
+  /** `--control-height` - 40px. Default: `2.5rem`. */
   '--control-height'?: string | number;
-  /** `--control-height-lg` - 40px. Default: `2.5rem`. */
+  /** `--control-height-lg` - 44px. Default: `2.75rem`. */
   '--control-height-lg'?: string | number;
-  /** `--control-height-xl` - 44px - the touch-target step; a control opts in to it. Default: `2.75rem`. */
+  /** `--control-height-xl` - 48px - the touch-target step; a control opts in to it. Default: `3rem`. */
   '--control-height-xl'?: string | number;
   /** `--control-box`. Default: `1.125rem`. */
   '--control-box'?: string | number;
@@ -619,7 +627,7 @@ export interface TokenProperties {
   '--shadow-lg'?: string | number;
   /** `--shadow-xl`. Default: `0 1px 2px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-strength))), 0 8px 16px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-strength))), 0 24px 48px rgb(var(--shadow-rgb) / calc(0.14 * var(--shadow-strength)))`. Re-derived on every theme root. */
   '--shadow-xl'?: string | number;
-  /** `--ring-color-accent` - Danger rings on its fill tone, the lighter face the destructive button rests on. Default: `color-mix(in oklab, var(--accent) 32%, transparent)`. Re-derived on every theme root. */
+  /** `--ring-color-accent` - Danger rings on its fill tone, the lighter face the destructive button rests on. Default: `color-mix(in oklab, var(--accent) 78%, transparent)`. Dark: `color-mix(in oklab, oklch(from var(--accent) max(l, 0.72) c h) 62%, transparent)`. Re-derived on every theme root. */
   '--ring-color-accent'?: string | number;
   /** `--ring-color-danger`. Default: `oklch(from var(--danger) 0.602 0.196 h / 0.3)`. Re-derived on every theme root. */
   '--ring-color-danger'?: string | number;
@@ -635,6 +643,8 @@ export interface TokenProperties {
   '--ring-gutter'?: string | number;
   /** `--ring-accent`. Default: `var(--ring-width) solid var(--ring-color-accent)`. Re-derived on every theme root. */
   '--ring-accent'?: string | number;
+  /** `--ring-field`. Default: `var(--ring-width) solid color-mix(in oklab, var(--accent) 32%, transparent)`. Re-derived on every theme root. */
+  '--ring-field'?: string | number;
   /** `--ring-danger`. Default: `var(--ring-width) solid var(--ring-color-danger)`. Re-derived on every theme root. */
   '--ring-danger'?: string | number;
   /** `--ring-warning`. Default: `var(--ring-width) solid var(--ring-color-warning)`. Re-derived on every theme root. */
@@ -709,43 +719,43 @@ export interface TokenProperties {
   '--glass-shadow'?: string | number;
   /** `--glass-shadow-hover`. Default: `0 2px 4px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-strength))), 0 8px 18px rgb(var(--shadow-rgb) / calc(0.1 * var(--shadow-strength)))`. Re-derived on every theme root. */
   '--glass-shadow-hover'?: string | number;
-  /** `--bg-app` - Canvas, cards and panels share the top of the ramp, separated by hairlines rather than tint. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
+  /** `--bg-app`. Default: `oklch(from var(--neutral) 0.96 0.0103 calc(h - 8))`. Dark: `oklch(from var(--neutral) 0.17 0.012 h)`. */
   '--bg-app'?: string | number;
-  /** `--bg-surface`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
+  /** `--bg-surface`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.215 0.012 h)`. */
   '--bg-surface'?: string | number;
-  /** `--bg-surface-raised`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.195 0.007 h)`. */
+  /** `--bg-surface-raised`. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.245 0.013 h)`. */
   '--bg-surface-raised'?: string | number;
-  /** `--bg-subtle`. Default: `var(--gray-50)`. Dark: `oklch(from var(--neutral) 0.154 0.006 h)`. */
+  /** `--bg-subtle`. Default: `oklch(from var(--neutral) 0.984 0.0021 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.19 0.012 h)`. */
   '--bg-subtle'?: string | number;
-  /** `--bg-muted`. Default: `var(--gray-100)`. Dark: `oklch(from var(--neutral) 0.14 0.007 h)`. */
+  /** `--bg-muted`. Default: `oklch(from var(--neutral) 0.965 0.0032 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.265 0.013 h)`. */
   '--bg-muted'?: string | number;
-  /** `--bg-inset`. Default: `var(--gray-150)`. Dark: `oklch(from var(--neutral) 0.124 0.007 h)`. */
+  /** `--bg-inset`. Default: `oklch(from var(--neutral) 0.921 0.0054 calc(h + 15))`. Dark: `oklch(from var(--neutral) 0.31 0.014 h)`. */
   '--bg-inset'?: string | number;
-  /** `--bg-overlay`. Default: `color-mix(in oklab, var(--gray-900) 44%, transparent)`. Dark: `oklch(from var(--neutral) 0.06 0.004 h / 0.64)`. */
+  /** `--bg-overlay`. Default: `rgb(var(--shadow-rgb) / 0.38)`. Dark: `oklch(from var(--neutral) 0.06 0.004 h / 0.64)`. */
   '--bg-overlay'?: string | number;
-  /** `--text-strong`. Default: `var(--gray-950)`. Dark: `oklch(from var(--neutral) 0.975 0.003 h)`. */
+  /** `--text-strong`. Default: `oklch(from var(--neutral) 0.229 0.0218 calc(h + 9))`. Dark: `oklch(from var(--neutral) 0.975 0.003 h)`. */
   '--text-strong'?: string | number;
-  /** `--text-body`. Default: `var(--gray-800)`. Dark: `oklch(from var(--neutral) 0.91 0.005 h)`. */
+  /** `--text-body`. Default: `oklch(from var(--neutral) 0.346 0.0378 calc(h + 3))`. Dark: `oklch(from var(--neutral) 0.91 0.005 h)`. */
   '--text-body'?: string | number;
-  /** `--text-secondary`. Default: `var(--gray-700)`. Dark: `oklch(from var(--neutral) 0.82 0.007 h)`. */
+  /** `--text-secondary`. Default: `oklch(from var(--neutral) 0.408 0.0333 calc(h + 2))`. Dark: `oklch(from var(--neutral) 0.82 0.007 h)`. */
   '--text-secondary'?: string | number;
-  /** `--text-muted`. Default: `var(--gray-600)`. Dark: `oklch(from var(--neutral) 0.72 0.01 h)`. */
+  /** `--text-muted`. Default: `oklch(from var(--neutral) 0.468 0.0295 calc(h + 2))`. Dark: `oklch(from var(--neutral) 0.72 0.01 h)`. */
   '--text-muted'?: string | number;
-  /** `--text-subtle`. Default: `var(--gray-500)`. Dark: `oklch(from var(--neutral) 0.62 0.012 h)`. */
+  /** `--text-subtle`. Default: `oklch(from var(--neutral) 0.509 0.0259 h)`. Dark: `oklch(from var(--neutral) 0.62 0.012 h)`. */
   '--text-subtle'?: string | number;
-  /** `--text-disabled`. Default: `var(--gray-400)`. Dark: `oklch(from var(--neutral) 0.49 0.012 h)`. */
+  /** `--text-disabled`. Default: `oklch(from var(--neutral) 0.694 0.0211 calc(h - 1))`. Dark: `oklch(from var(--neutral) 0.49 0.012 h)`. */
   '--text-disabled'?: string | number;
   /** `--text-inverse` - The ink on a strong-ink fill - the canvas colour in either polarity. Default: `var(--gray-0)`. Dark: `oklch(from var(--neutral) 0.165 0.006 h)`. */
   '--text-inverse'?: string | number;
-  /** `--border-subtle` - One rung lighter than the ink roles: Stripe hangs its hairline on gray-150, not gray-200. Default: `var(--gray-100)`. Dark: `oklch(from var(--neutral) 0.265 0.008 h)`. */
+  /** `--border-subtle`. Default: `oklch(from var(--neutral) 0.946 0.0079 calc(h - 5))`. Dark: `oklch(from var(--neutral) 0.265 0.008 h)`. */
   '--border-subtle'?: string | number;
-  /** `--border-default`. Default: `var(--gray-150)`. Dark: `oklch(from var(--neutral) 0.315 0.009 h)`. */
+  /** `--border-default`. Default: `oklch(from var(--neutral) 0.901 0.0115 calc(h - 6))`. Dark: `oklch(from var(--neutral) 0.315 0.009 h)`. */
   '--border-default'?: string | number;
-  /** `--border-strong`. Default: `var(--gray-200)`. Dark: `oklch(from var(--neutral) 0.4 0.011 h)`. */
+  /** `--border-strong`. Default: `oklch(from var(--neutral) 0.807 0.0184 calc(h - 3))`. Dark: `oklch(from var(--neutral) 0.4 0.011 h)`. */
   '--border-strong'?: string | number;
-  /** `--bg-hover` - Stripe's slate rung at the alpha that lands its hover face exactly on the canvas: translucent, so a tinted surface still shows through instead of being covered. Held at the ramp's distance from --neutral, so a retint carries the hover with it. Default: `oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.246)`. Dark: `color-mix(in oklab, var(--text-secondary) 6%, transparent)`. */
+  /** `--bg-hover`. Default: `rgb(var(--shadow-rgb) / 0.05)`. Dark: `color-mix(in oklab, var(--text-secondary) 6%, transparent)`. */
   '--bg-hover'?: string | number;
-  /** `--bg-press`. Default: `oklch(from var(--neutral) 0.896 0.0186 calc(h - 9.7) / 0.291)`. Dark: `color-mix(in oklab, var(--text-secondary) 10%, transparent)`. */
+  /** `--bg-press`. Default: `rgb(var(--shadow-rgb) / 0.08)`. Dark: `color-mix(in oklab, var(--text-secondary) 10%, transparent)`. */
   '--bg-press'?: string | number;
   /** `--accent-fill` - The resting face of a filled control. Default: `var(--accent)`. Dark: `oklch(from var(--accent) calc(l - 0.06) calc(c - 0.01) h)`. Re-derived on every theme root. */
   '--accent-fill'?: string | number;
@@ -763,10 +773,14 @@ export interface TokenProperties {
   '--accent-disabled'?: string | number;
   /** `--accent-wash`. Default: `oklch(from var(--accent) l c h / 0.08)`. Dark: `oklch(from var(--accent) l c h / 0.14)`. Re-derived on every theme root. */
   '--accent-wash'?: string | number;
-  /** `--text-accent`. Default: `oklch(from var(--accent) calc(l - 0.17) calc(c - 0.018) h)`. Dark: `oklch(from var(--accent) calc(l + 0.14) calc(c - 0.012) h)`. Re-derived on every theme root. */
+  /** `--text-accent`. Default: `oklch(from var(--accent) min(l - 0.075, 0.49) max(c - 0.006, 0) h)`. Dark: `oklch(from var(--accent) max(l + 0.14, 0.7) max(c - 0.012, 0) h)`. Re-derived on every theme root. */
   '--text-accent'?: string | number;
   /** `--text-on-accent` - The ink on a hue fill - the ramp's lightest rung in either polarity. Default: `var(--gray-0)`. Re-derived on every theme root. */
   '--text-on-accent'?: string | number;
+  /** `--ink`. Default: `var(--text-strong)`. Re-derived on every theme root. */
+  '--ink'?: string | number;
+  /** `--on-ink`. Default: `var(--bg-surface)`. Re-derived on every theme root. */
+  '--on-ink'?: string | number;
   /** `--neutral-wash`. Default: `var(--bg-hover)`. Re-derived on every theme root. */
   '--neutral-wash'?: string | number;
   /** `--neutral-wash-press`. Default: `var(--bg-press)`. Re-derived on every theme root. */

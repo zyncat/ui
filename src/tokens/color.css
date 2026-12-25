@@ -24,7 +24,7 @@
 
   :root,
   [data-polarity='light'] {
-    /* Cool near-black on the white canvas. */
-    --shadow-rgb: 16 17 26;
+    --shadow-rgb: 16 32 31;
+    --paper: var(--gray-0);
   }
 }

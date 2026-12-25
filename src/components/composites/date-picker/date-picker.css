@@ -4,7 +4,7 @@
   .zc-dtf__trigger {
     display: flex;
     align-items: center;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     gap: var(--space-2);
   }
@@ -25,22 +25,22 @@
   }
 
   .zc-dtf__trigger[aria-expanded='true']:not(:disabled) {
-    border-color: var(--accent);
+    border-color: var(--text-strong);
     background: var(--bg-surface);
   }
 
   .zc-dtp,
   .zc-drp,
   .zc-dtp__jumpPanel {
-    --dtp-range: color-mix(in oklab, var(--accent-subtle) 70%, var(--bg-surface-raised));
+    --dtp-range: var(--bg-muted);
   }
 
   .zc-dtp {
     --dtp-cell: var(--control-height);
     --dtp-gap: var(--space-1);
     background: var(--bg-surface-raised);
-    border: var(--border-hairline) solid var(--border-default);
-    border-radius: var(--radius-lg);
+    border: var(--border-hairline) solid var(--border-subtle);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
   }
@@ -57,7 +57,6 @@
     margin-inline: calc(-1 * var(--space-4));
     padding-inline: var(--space-4);
     padding-bottom: var(--space-2);
-    border-bottom: var(--border-hairline) solid var(--border-subtle);
     margin-bottom: var(--space-3);
   }
   .zc-dtp__jump {
@@ -87,13 +86,12 @@
     transform: rotate(180deg);
   }
   .zc-dtp__month {
-    font: var(--type-caption);
-    font-weight: var(--weight-semibold);
+    font: var(--type-heading);
     color: var(--text-strong);
   }
   .zc-dtp__year {
-    font-weight: var(--weight-regular);
-    font-variant-numeric: tabular-nums;
+    font: var(--type-heading);
+    font-weight: var(--weight-medium);
     color: var(--text-muted);
   }
 
@@ -104,8 +102,8 @@
     padding: var(--space-2);
     block-size: 100%;
     background: var(--bg-surface-raised);
-    border: var(--border-hairline) solid var(--border-default);
-    border-radius: var(--radius-lg);
+    border: var(--border-hairline) solid var(--border-subtle);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
   }
   .zc-dtp__jumpYears {
@@ -157,7 +155,7 @@
     cursor: default;
   }
   .zc-dtp__jumpOpt.zc-is-active {
-    color: var(--text-accent);
+    color: var(--text-strong);
     font-weight: var(--weight-semibold);
   }
   .zc-dtp__jumpOpt.zc-is-active::before {
@@ -191,7 +189,7 @@
     border: 0;
     background: transparent;
     color: var(--text-muted);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-full);
     cursor: pointer;
     transition: var(--transition-control);
   }
@@ -274,7 +272,7 @@
     left: 0;
     z-index: 0;
     pointer-events: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-full);
     background: var(--neutral-wash);
     will-change: transform, opacity;
   }
@@ -283,19 +281,13 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    border-radius: var(--radius-md);
-    background: var(--accent-subtle);
-    border: var(--border-hairline) solid var(--accent-border);
+    border-radius: var(--radius-full);
+    background: var(--text-strong);
   }
   .zc-dtp__num {
     position: relative;
     z-index: 1;
   }
-  .zc-dtp__day.zc-is-selected .zc-dtp__num {
-    color: var(--text-accent);
-    font-weight: var(--weight-semibold);
-  }
-
   .zc-dtp__day.zc-is-today .zc-dtp__num {
     color: var(--text-accent);
     font-weight: var(--weight-semibold);
@@ -316,6 +308,13 @@
   }
   .zc-dtp__day:disabled .zc-dtp__dot {
     background: var(--text-disabled);
+  }
+  .zc-dtp__day.zc-is-selected .zc-dtp__num {
+    color: var(--bg-surface);
+    font-weight: var(--weight-semibold);
+  }
+  .zc-dtp__day.zc-is-selected .zc-dtp__dot {
+    background: var(--bg-surface);
   }
 
   .zc-dtp__time {
@@ -383,8 +382,8 @@
     --dtp-cell: var(--control-height);
     --dtp-gap: var(--space-1);
     background: var(--bg-surface-raised);
-    border: var(--border-hairline) solid var(--border-default);
-    border-radius: var(--radius-lg);
+    border: var(--border-hairline) solid var(--border-subtle);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
     overflow: hidden;
   }
@@ -433,7 +432,7 @@
   }
   .zc-drp__preset.zc-is-active {
     background: var(--dtp-range);
-    color: var(--text-accent);
+    color: var(--text-strong);
     font-weight: var(--weight-medium);
   }
   .zc-drp__presetGlide {
@@ -497,7 +496,6 @@
     gap: var(--space-2);
     padding-bottom: var(--space-3);
     margin-bottom: var(--space-3);
-    border-bottom: var(--border-hairline) solid var(--border-subtle);
     margin-inline: calc(-1 * var(--space-4));
     padding-inline: var(--space-4);
   }
@@ -528,45 +526,45 @@
     right: calc(-1 * var(--dtp-gap) - 1px);
   }
   .zc-drp__band--roundL {
-    border-top-left-radius: var(--radius-md);
-    border-bottom-left-radius: var(--radius-md);
+    border-start-start-radius: var(--radius-full);
+    border-end-start-radius: var(--radius-full);
   }
   .zc-drp__band--roundR {
-    border-top-right-radius: var(--radius-md);
-    border-bottom-right-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-full);
+    border-end-end-radius: var(--radius-full);
   }
 
   .zc-drp__cap {
     position: absolute;
     inset: 0;
     z-index: 1;
-    border-radius: var(--radius-md);
-    background: var(--accent);
+    border-radius: var(--radius-full);
+    background: var(--text-strong);
   }
   .zc-drp__cap--ghost {
     background: transparent;
-    border: var(--border-hairline) solid var(--accent);
+    border: var(--border-emphasis) solid var(--text-strong);
   }
 
   .zc-drp .zc-dtp__num {
     z-index: 2;
   }
-  .zc-drp .zc-dtp__day.zc-is-in-range .zc-dtp__num {
-    color: var(--text-accent);
+  .zc-drp .zc-dtp__day.zc-is-in-range:not(.zc-is-cap, .zc-is-today) .zc-dtp__num {
+    color: var(--text-strong);
   }
   .zc-drp .zc-dtp__day.zc-is-cap .zc-dtp__num,
   .zc-drp .zc-dtp__day.zc-is-cap-ghost .zc-dtp__num {
     font-weight: var(--weight-semibold);
   }
   .zc-drp .zc-dtp__day.zc-is-cap .zc-dtp__num {
-    color: var(--text-on-accent);
+    color: var(--bg-surface);
   }
   .zc-drp .zc-dtp__day.zc-is-cap-ghost .zc-dtp__num {
-    color: var(--text-accent);
+    color: var(--text-strong);
   }
 
   .zc-drp .zc-dtp__day.zc-is-cap .zc-dtp__dot {
-    background: var(--text-on-accent);
+    background: var(--bg-surface);
   }
   .zc-drp .zc-dtp__day.zc-is-cap-ghost .zc-dtp__dot {
     background: var(--accent);
@@ -628,15 +626,13 @@
     background: transparent;
   }
   /* :focus, not :focus-visible: a clicked segment has to read selected, the same as keyboard entry. */
-  .zc-tsg__seg:focus {
-    background: var(--accent-subtle);
-    color: var(--text-accent);
+  .zc-tsg__seg:focus,
+  .zc-tsg__seg.zc-is-empty:focus {
+    background: var(--ink);
+    color: var(--on-ink);
   }
   .zc-tsg__seg.zc-is-empty {
     color: var(--text-disabled);
-  }
-  .zc-tsg__seg.zc-is-empty:focus {
-    color: var(--text-accent);
   }
   .zc-tsg__sep {
     color: var(--text-subtle);
@@ -667,7 +663,7 @@
   .zc-tfd .zc-tfd__box:focus-within {
     border-color: var(--accent);
     background: var(--bg-surface);
-    outline: var(--ring-accent);
+    outline: var(--ring-field);
   }
   .zc-tfd.zc-is-error .zc-tfd__box {
     border-color: var(--danger);

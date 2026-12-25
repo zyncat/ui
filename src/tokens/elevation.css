@@ -44,7 +44,7 @@
       0 24px 48px rgb(var(--shadow-rgb) / calc(0.14 * var(--shadow-strength)));
 
     /* Danger rings on its fill tone, the lighter face the destructive button rests on. */
-    --ring-color-accent: color-mix(in oklab, var(--accent) 32%, transparent);
+    --ring-color-accent: color-mix(in oklab, var(--accent) 78%, transparent);
     --ring-color-danger: oklch(from var(--danger) 0.602 0.196 h / 0.3);
     --ring-color-warning: color-mix(in oklab, var(--warning) 30%, transparent);
     --ring-color-success: color-mix(in oklab, var(--success) 30%, transparent);
@@ -55,6 +55,7 @@
     /* The room a clipping container holds open for a child's ring. */
     --ring-gutter: var(--ring-width);
     --ring-accent: var(--ring-width) solid var(--ring-color-accent);
+    --ring-field: var(--ring-width) solid color-mix(in oklab, var(--accent) 32%, transparent);
     --ring-danger: var(--ring-width) solid var(--ring-color-danger);
     --ring-warning: var(--ring-width) solid var(--ring-color-warning);
     --ring-success: var(--ring-width) solid var(--ring-color-success);

@@ -1,6 +1,6 @@
 # @zyncat/ui component index
 
-Generated from @zyncat/ui v0.22.0 by `pnpm sync skill` - do not edit by hand.
+Generated from @zyncat/ui v0.23.0 by `pnpm sync skill` - do not edit by hand.
 If node_modules/@zyncat/ui/package.json shows a DIFFERENT version, this index is stale:
 trust the get_component MCP tool and re-run `npx zyncat-ui init` to refresh the skill.
 
@@ -14,6 +14,7 @@ Badge - @zyncat/ui/badge - Soft, glass or outline chip for ambient status - a la
 Glide / GlidePill - @zyncat/ui/glide - A persistent background pill that glides smoothly between hovered/active elements.
 Spinner - @zyncat/ui/spinner - Indeterminate loader; three looks, no JavaScript, no layout of its own.
 Motion / Presence - @zyncat/ui/motion - The React layer over the engine: animate an element you render, and hold a leaving one mounted until its exit finishes.
+Drawn icons - @zyncat/ui/icon - The library's own icon set: solid 24-grid drawings whose parts move on springs.
 
 == Forms ==
 Every form field takes label, helper/error/warning/success, size sm|md|lg, disabled.

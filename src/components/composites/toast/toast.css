@@ -29,10 +29,13 @@
   }
 
   .zc-toast {
-    --toast-hue: var(--text-subtle);
-    --glass-fg: var(--text-strong);
-    --glass-tint: color-mix(in oklab, var(--glass-tint-neutral) 75%, transparent);
-    --glass-sheen-rest: 0.45;
+    --toast-face: light-dark(rgb(20 41 42), var(--bg-inset));
+    --toast-ink: rgb(255 255 255);
+    --toast-ink-quiet: rgb(195 213 209);
+    --toast-action: rgb(255 255 255 / 0.14);
+    --toast-action-hover: rgb(255 255 255 / 0.22);
+    --toast-shadow: 0 1.125rem 2.5rem -0.875rem rgb(var(--shadow-rgb) / 0.5);
+    --toast-hue: rgb(169 194 189);
 
     position: absolute;
     left: 0;
@@ -40,7 +43,7 @@
     box-sizing: border-box;
     overflow: hidden;
     pointer-events: auto;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
 
     transition:
       background-color var(--duration-base) var(--ease-standard),
@@ -56,31 +59,28 @@
     transform-origin: center top;
   }
 
-  .zc-toast[data-tone='success'] {
-    --toast-hue: var(--success);
-    --glass-fg: var(--success-text);
-    --glass-tint: color-mix(in oklab, var(--glass-tint-success) 70%, transparent);
+  .zc-toast.zc-glass {
+    --glass-fg: var(--toast-ink);
+    background: var(--toast-face);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--toast-shadow);
   }
-  .zc-toast[data-tone='danger'] {
-    --toast-hue: var(--danger);
-    --glass-fg: var(--danger-text);
-    --glass-tint: color-mix(in oklab, var(--glass-tint-danger) 70%, transparent);
-  }
-  .zc-toast[data-tone='warning'] {
-    --toast-hue: var(--warning);
-    --glass-fg: var(--warning-text);
-    --glass-tint: color-mix(in oklab, var(--glass-tint-warning) 70%, transparent);
-  }
-  .zc-toast[data-tone='info'] {
-    --toast-hue: var(--info);
-    --glass-fg: var(--info-text);
-    --glass-tint: color-mix(in oklab, var(--glass-tint-info) 70%, transparent);
+  .zc-toast.zc-glass::before,
+  .zc-toast.zc-glass::after {
+    content: none;
   }
 
-  .zc-toast[data-behind] {
-    --glass-tint: color-mix(in oklab, var(--glass-tint-neutral) 75%, transparent);
-    --glass-sheen-rest: 0.3;
+  .zc-toast[data-tone='success'] {
+    --toast-hue: rgb(111 208 195);
   }
+  .zc-toast[data-tone='danger'] {
+    --toast-hue: rgb(255 157 140);
+  }
+  .zc-toast[data-tone='warning'] {
+    --toast-hue: rgb(240 187 104);
+  }
+
   .zc-toast[data-behind] .zc-toast__inner,
   .zc-toast[data-behind] .zc-toast__custom {
     opacity: 0;
@@ -99,8 +99,8 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: calc(var(--icon-md) + 2 * var(--space-2));
-    height: calc(var(--icon-md) + 2 * var(--space-2));
+    width: var(--icon-lg);
+    height: var(--icon-lg);
     color: var(--toast-hue);
   }
   .zc-toast__icon-glyph {
@@ -109,6 +109,7 @@
   }
 
   .zc-toast__ring {
+    display: none;
     position: absolute;
     inset: 0;
     width: 100%;
@@ -156,7 +157,7 @@
   .zc-toast__desc {
     margin: var(--space-1) 0 0;
     font: var(--type-caption);
-    color: color-mix(in oklab, var(--glass-fg) 76%, transparent);
+    color: var(--toast-ink-quiet);
     text-wrap: pretty;
   }
 
@@ -174,6 +175,16 @@
 
   .zc-toast__action {
     flex: none;
+  }
+  .zc-toast .zc-toast__action,
+  .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
+    border-color: transparent;
+    background: var(--toast-action);
+    box-shadow: none;
+    color: var(--toast-ink);
+  }
+  .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
+    background: var(--toast-action-hover);
   }
 
   .zc-toast__close {

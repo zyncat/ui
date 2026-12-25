@@ -2,10 +2,10 @@
 
 @layer zyncat.components {
   .zc-sw {
-    --sw-on-fill: linear-gradient(180deg, var(--accent-fill), var(--accent-hover));
-    --sw-off-fill: var(--bg-muted);
-    --sw-on-border: var(--accent-fill);
-    --sw-off-border: var(--border-strong);
+    --sw-on-fill: var(--text-strong);
+    --sw-off-fill: var(--bg-inset);
+    --sw-on-border: var(--text-strong);
+    --sw-off-border: transparent;
     --sw-ring: var(--ring-accent);
     --sw-w: var(--control-height);
     --sw-h: var(--control-switch);
@@ -27,9 +27,6 @@
 
     &:not(.zc-sw--disabled):hover {
       background: var(--bg-muted);
-    }
-    &:not(.zc-sw--disabled):hover:not(:has(:checked)) {
-      --sw-off-border: var(--text-subtle);
     }
     &:has(:focus-visible) .zc-sw__track {
       outline: var(--sw-ring);
@@ -135,10 +132,9 @@
 
   .zc-sw--disabled {
     cursor: not-allowed;
-    --sw-on-fill: var(--accent-disabled);
+    --sw-on-fill: color-mix(in oklab, var(--text-strong) 36%, var(--bg-surface));
     --sw-off-fill: var(--bg-muted);
-    --sw-on-border: var(--accent-disabled);
-    --sw-off-border: var(--border-default);
+    --sw-on-border: transparent;
     & .zc-sw__thumb {
       box-shadow: var(--shadow-xs);
     }

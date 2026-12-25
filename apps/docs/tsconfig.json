@@ -22,6 +22,7 @@
       "react-dom": ["../../node_modules/@types/react-dom"],
       "react-dom/*": ["../../node_modules/@types/react-dom/*"],
       "@zyncat/ui/styles.css": ["../../src/styles.css"],
+      "@zyncat/ui/classic.css": ["../../src/classic.css"],
       "@zyncat/ui/avatar": ["../../src/components/primitives/avatar/Avatar.tsx"],
       "@zyncat/ui/avatar-group": ["../../src/components/primitives/avatar/AvatarGroup.tsx"],
       "@zyncat/ui/badge": ["../../src/components/primitives/badge/Badge.tsx"],
@@ -76,7 +77,8 @@
       "@zyncat/ui/motion-tokens": ["../../src/tokens/motion-tokens.ts"],
       "@zyncat/ui/motion-devtools": ["../../src/components/dev/MotionDevtools.tsx"],
       "@zyncat/ui/glide": ["../../src/motion/glide.tsx"],
-      "@zyncat/ui/theme": ["../../src/tokens/theme.tsx"]
+      "@zyncat/ui/theme": ["../../src/tokens/theme.tsx"],
+      "@zyncat/ui/icon": ["../../src/icons/icon.ts"]
     }
   },
   "include": [

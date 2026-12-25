@@ -5,13 +5,12 @@
     display: grid;
   }
   .zc-fld__label {
-    font: var(--type-caption);
+    font: var(--type-body);
     font-weight: var(--weight-medium);
-    color: var(--text-body);
+    color: var(--text-strong);
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    line-height: 1;
     margin-bottom: var(--space-2);
   }
   .zc-fld__req {
@@ -40,9 +39,14 @@
     transition: var(--transition-control);
     appearance: none;
     -webkit-appearance: none;
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+  .zc-fld .zc-fld__input {
+    border-radius: var(--radius-lg);
   }
   .zc-fld__input::placeholder {
-    color: var(--text-disabled);
+    color: var(--text-subtle);
   }
   .zc-fld__input:hover:not(:disabled):not(:focus) {
     border-color: var(--border-strong);
@@ -50,7 +54,7 @@
   .zc-fld__input:focus {
     border-color: var(--accent);
     background: var(--bg-surface);
-    outline: var(--ring-accent);
+    outline: var(--ring-field);
   }
   .zc-fld__input:disabled {
     background: var(--bg-muted);
@@ -83,7 +87,7 @@
     height: var(--control-height-sm);
     font-size: var(--size-caption);
     padding: 0 var(--space-2);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
   }
   .zc-fld--lg .zc-fld__input {
     height: var(--control-height-lg);
@@ -276,7 +280,7 @@
   .zc-otp__slot:focus {
     border-color: var(--accent);
     background: var(--bg-surface);
-    outline: var(--ring-accent);
+    outline: var(--ring-field);
   }
   .zc-otp__slot[data-filled='true'] {
     border-color: var(--border-strong);
@@ -307,10 +311,11 @@
   .zc-otp.zc-is-error .zc-otp__slot:focus {
     outline: var(--ring-danger);
   }
-  .zc-otp.zc-is-success .zc-otp__slot {
-    border-color: var(--accent);
-    background: var(--accent-subtle);
-    color: var(--text-accent);
+  .zc-otp.zc-is-success .zc-otp__slot,
+  .zc-otp.zc-is-success .zc-otp__slot:hover:not(:disabled):not(:focus) {
+    border-color: var(--text-strong);
+    background: var(--bg-surface);
+    color: var(--text-strong);
     transition-delay: var(--_otp-delay, 0s);
   }
 

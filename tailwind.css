@@ -77,22 +77,22 @@
   --color-danger-disabled: var(--danger-disabled);
   --color-danger-wash: var(--danger-wash);
 
-  /* Type roles - text-<role> sets size, leading and weight; text-code wants font-code beside it */
+  /* Type roles - text-<role> sets size, leading and weight; text-code wants font-code beside it, a heading font-head and font-stretch-semi-condensed */
   --text-display-lg: var(--size-display-lg);
   --text-display-lg--line-height: var(--leading-display-lg);
-  --text-display-lg--font-weight: var(--weight-semibold);
+  --text-display-lg--font-weight: var(--weight-heading);
   --text-display: var(--size-display);
   --text-display--line-height: var(--leading-display);
-  --text-display--font-weight: var(--weight-semibold);
+  --text-display--font-weight: var(--weight-heading);
   --text-title-lg: var(--size-title-lg);
   --text-title-lg--line-height: var(--leading-title-lg);
-  --text-title-lg--font-weight: var(--weight-semibold);
+  --text-title-lg--font-weight: var(--weight-heading);
   --text-title: var(--size-title);
   --text-title--line-height: var(--leading-title);
-  --text-title--font-weight: var(--weight-semibold);
+  --text-title--font-weight: var(--weight-heading);
   --text-heading: var(--size-heading);
   --text-heading--line-height: var(--leading-heading);
-  --text-heading--font-weight: var(--weight-semibold);
+  --text-heading--font-weight: var(--weight-heading);
   --text-body-lg: var(--size-body-lg);
   --text-body-lg--line-height: var(--leading-body-lg);
   --text-body-lg--font-weight: var(--weight-regular);
@@ -114,6 +114,7 @@
 
   /* Faces - font-body, font-code */
   --font-body: var(--font-body);
+  --font-head: var(--font-head);
   --font-code: var(--font-code);
 
   /* Leading and tracking - leading-<role>, tracking-<name> */

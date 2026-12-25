@@ -2,6 +2,8 @@
 
 import './digit-strip.css';
 
+import { cx } from '../../internal/utils/cx';
+
 function Digit({ d }: { d: number }) {
   return (
     <span className="zc-odo__col" aria-hidden="true">
@@ -16,12 +18,13 @@ function Digit({ d }: { d: number }) {
 
 export interface DigitStripProps {
   value: string | number;
+  className?: string;
 }
 
-export function DigitStrip({ value }: DigitStripProps) {
+export function DigitStrip({ value, className }: DigitStripProps) {
   const str = String(value);
   return (
-    <span className="zc-odo" role="text" aria-label={str}>
+    <span className={cx('zc-odo', className)} role="text" aria-label={str}>
       {str.split('').map((ch, i) =>
         /\d/.test(ch) ? (
           <Digit key={i} d={Number(ch)} />

@@ -105,15 +105,15 @@ export interface MorphingTextStyle extends CSSProperties {
 
 /** Inline styles for Odometer, including its `--odometer-*` knobs. */
 export interface OdometerStyle extends CSSProperties {
-  /** `--odometer-gap` - Space between digit columns. Default: `0.02em`. */
+  /** `--odometer-gap` - Space between digit columns. Default: `0em`. */
   '--odometer-gap'?: string | number;
-  /** `--odometer-ink` - Digit ink. Default: `var(--text-strong)`. */
+  /** `--odometer-ink` - Digit ink. Default: `currentColor`. */
   '--odometer-ink'?: string | number;
-  /** `--odometer-separator-ink` - The thousands separator. Default: `var(--text-muted)`. */
+  /** `--odometer-separator-ink` - The thousands separator. Default: `currentColor`. */
   '--odometer-separator-ink'?: string | number;
-  /** `--odometer-size` - Digit size. Default: `var(--size-display)`. */
+  /** `--odometer-size` - Digit size. Default: `1em`. */
   '--odometer-size'?: string | number;
-  /** `--odometer-weight` - Digit weight. Default: `var(--weight-medium)`. */
+  /** `--odometer-weight` - Digit weight. Default: `var(--weight-heading)`. */
   '--odometer-weight'?: string | number;
 }
 

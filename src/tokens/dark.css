@@ -4,13 +4,14 @@
   [data-polarity='dark'] {
     color-scheme: dark;
 
-    --bg-app: oklch(from var(--neutral) 0.165 0.006 h);
-    --bg-surface: oklch(from var(--neutral) 0.165 0.006 h);
-    --bg-surface-raised: oklch(from var(--neutral) 0.195 0.007 h);
-    --bg-subtle: oklch(from var(--neutral) 0.154 0.006 h);
-    --bg-muted: oklch(from var(--neutral) 0.14 0.007 h);
-    --bg-inset: oklch(from var(--neutral) 0.124 0.007 h);
+    --bg-app: oklch(from var(--neutral) 0.17 0.012 h);
+    --bg-surface: oklch(from var(--neutral) 0.215 0.012 h);
+    --bg-surface-raised: oklch(from var(--neutral) 0.245 0.013 h);
+    --bg-subtle: oklch(from var(--neutral) 0.19 0.012 h);
+    --bg-muted: oklch(from var(--neutral) 0.265 0.013 h);
+    --bg-inset: oklch(from var(--neutral) 0.31 0.014 h);
     --bg-overlay: oklch(from var(--neutral) 0.06 0.004 h / 0.64);
+    --paper: oklch(from var(--neutral) 0.34 0.012 h);
 
     --text-strong: oklch(from var(--neutral) 0.975 0.003 h);
     --text-body: oklch(from var(--neutral) 0.91 0.005 h);
@@ -38,7 +39,8 @@
     --accent-border: oklch(from var(--accent) 0.45 min(c, 0.09) h);
     --accent-disabled: oklch(from var(--accent) 0.42 min(c, 0.06) h);
     --accent-wash: oklch(from var(--accent) l c h / 0.14);
-    --text-accent: oklch(from var(--accent) calc(l + 0.14) calc(c - 0.012) h);
+    --text-accent: oklch(from var(--accent) max(l + 0.14, 0.7) max(c - 0.012, 0) h);
+    --ring-color-accent: color-mix(in oklab, oklch(from var(--accent) max(l, 0.72) c h) 62%, transparent);
 
     --info-subtle: oklch(from var(--info) 0.265 min(c, 0.045) h);
     --info-text: oklch(from var(--info) calc(l + 0.22) calc(c - 0.014) h);

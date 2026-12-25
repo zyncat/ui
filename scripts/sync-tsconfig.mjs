@@ -15,6 +15,7 @@ const paths = {
   'react-dom': ['../../node_modules/@types/react-dom'],
   'react-dom/*': ['../../node_modules/@types/react-dom/*'],
   '@zyncat/ui/styles.css': ['../../src/styles.css'],
+  '@zyncat/ui/classic.css': ['../../src/classic.css'],
 };
 for (const [name, path] of Object.entries(publicEntries())) paths[`@zyncat/ui/${name}`] = [`../../${path}`];
 

@@ -4,11 +4,7 @@ import './tabs.css';
 
 import { useId, useRef, type KeyboardEvent } from 'react';
 
-import { Motion } from '../../../motion/element';
 import { GlidePill, useGlide } from '../../../motion/glide';
-import { Presence } from '../../../motion/presence';
-import { popIn, popOut } from '../../../motion/presets';
-import { UIMotion } from '../../../tokens/motion-tokens';
 import { IconSlot } from '../../internal/icon/IconSlot';
 import { activationProps } from '../../internal/utils/activation';
 import { cx } from '../../internal/utils/cx';
@@ -40,10 +36,6 @@ export function Tabs({
   const listRef = useRef<HTMLDivElement>(null);
   const glide = useGlide(listRef);
   const { inkRef, tabRefs } = useInk(listRef, value, items.length);
-  const countMotion = {
-    animate: popIn(UIMotion.scale.chip, UIMotion.t.enter),
-    exit: popOut(UIMotion.scale.chip, UIMotion.t.exit),
-  };
 
   const select = (v: string) => {
     if (v === value || !onChange) return;
@@ -115,13 +107,7 @@ export function Tabs({
               <span className="zc-tab__pad">
                 {it.icon && <IconSlot size="sm">{it.icon}</IconSlot>}
                 <span className="zc-tab__label">{it.label}</span>
-                <Presence initial={false}>
-                  {it.count != null && (
-                    <Motion as="span" key="count" className="zc-tab__count" {...countMotion}>
-                      <DigitStrip value={it.count} />
-                    </Motion>
-                  )}
-                </Presence>
+                {it.count != null && <DigitStrip className="zc-tab__count" value={it.count} />}
               </span>
             </button>
           );

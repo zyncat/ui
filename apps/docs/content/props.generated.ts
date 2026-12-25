@@ -2722,27 +2722,27 @@ export const GENERATED_TYPES: Record<string, NestedType[]> = {
         {
           name: '--odometer-gap',
           type: 'string | number',
-          description: '`--odometer-gap` - Space between digit columns. Default: `0.02em`.',
+          description: '`--odometer-gap` - Space between digit columns. Default: `0em`.',
         },
         {
           name: '--odometer-ink',
           type: 'string | number',
-          description: '`--odometer-ink` - Digit ink. Default: `var(--text-strong)`.',
+          description: '`--odometer-ink` - Digit ink. Default: `currentColor`.',
         },
         {
           name: '--odometer-separator-ink',
           type: 'string | number',
-          description: '`--odometer-separator-ink` - The thousands separator. Default: `var(--text-muted)`.',
+          description: '`--odometer-separator-ink` - The thousands separator. Default: `currentColor`.',
         },
         {
           name: '--odometer-size',
           type: 'string | number',
-          description: '`--odometer-size` - Digit size. Default: `var(--size-display)`.',
+          description: '`--odometer-size` - Digit size. Default: `1em`.',
         },
         {
           name: '--odometer-weight',
           type: 'string | number',
-          description: '`--odometer-weight` - Digit weight. Default: `var(--weight-medium)`.',
+          description: '`--odometer-weight` - Digit weight. Default: `var(--weight-heading)`.',
         },
       ],
     },
