@@ -8,7 +8,6 @@ import {
   useRef,
   type ComponentPropsWithoutRef,
   type ComponentType,
-  type Ref,
 } from 'react';
 
 import type { IconDrawing, IconPart } from './drawing';
@@ -19,8 +18,10 @@ import './drawn-icon.css';
 
 export type IconWeight = 'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone';
 
+type IconRef = { current: SVGSVGElement | null } | ((svg: SVGSVGElement | null) => void) | null;
+
 export interface IconProps extends ComponentPropsWithoutRef<'svg'> {
-  ref?: Ref<SVGSVGElement>;
+  ref?: IconRef;
   alt?: string;
   size?: string | number;
   weight?: IconWeight;
