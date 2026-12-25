@@ -7,6 +7,6 @@
 
   [data-activate='pointerdown'][aria-haspopup][aria-expanded='true']:not(:disabled):not(.zc-is-loading) {
     transform: none;
-    border-color: var(--text-strong);
+    border-color: var(--accent);
   }
 }

@@ -78,7 +78,7 @@
   }
   .zc-select .zc-select__trigger:focus-visible,
   .zc-select[data-open='true'] .zc-select__trigger {
-    border-color: var(--text-strong);
+    border-color: var(--accent);
   }
   .zc-select[data-disabled='true'] .zc-select__value,
   .zc-select[data-disabled='true'] .zc-select__leading,

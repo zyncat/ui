@@ -231,7 +231,7 @@
 
     inset: calc(-1 * var(--border-hairline));
     z-index: 1;
-    border: calc(2 * var(--space-px)) solid var(--text-strong);
+    border: calc(2 * var(--space-px)) solid var(--accent);
     border-radius: var(--radius-xl);
     pointer-events: none;
   }

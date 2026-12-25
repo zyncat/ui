@@ -313,7 +313,7 @@
   }
   .zc-otp.zc-is-success .zc-otp__slot,
   .zc-otp.zc-is-success .zc-otp__slot:hover:not(:disabled):not(:focus) {
-    border-color: var(--text-strong);
+    border-color: var(--accent);
     background: var(--bg-surface);
     color: var(--text-strong);
     transition-delay: var(--_otp-delay, 0s);

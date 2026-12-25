@@ -120,13 +120,11 @@
     box-shadow: inset 0 0 0 var(--border-hairline) var(--border-default);
   }
   .zc-badge--soft.zc-badge--info {
-    background: none;
-    box-shadow: inset 0 0 0 var(--border-hairline) currentColor;
-    color: var(--text-strong);
+    background: var(--neutral-wash);
+    color: var(--text-secondary);
   }
   .zc-badge--soft.zc-badge--info.zc-badge--num {
     background: var(--ink);
-    box-shadow: none;
     color: var(--on-ink);
   }
 

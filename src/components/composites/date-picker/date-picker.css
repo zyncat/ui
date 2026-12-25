@@ -25,7 +25,7 @@
   }
 
   .zc-dtf__trigger[aria-expanded='true']:not(:disabled) {
-    border-color: var(--text-strong);
+    border-color: var(--accent);
     background: var(--bg-surface);
   }
 
