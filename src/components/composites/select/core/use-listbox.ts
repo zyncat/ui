@@ -1,9 +1,21 @@
 'use client';
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  startTransition,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
+import { flushSync } from 'react-dom';
 
 import { useGlide } from '../../../../motion/glide';
 import { edgeEnabled, matchPrefix, stepEnabled } from '../../../internal/collection/collection';
+import { useMediaQuery } from '../../../internal/hooks/use-media-query';
 import { useTypeahead } from '../../../internal/hooks/use-typeahead';
 import { matches, normalize, optionText, type ListSection, type SelectGroup, type SelectOption } from './types';
 
@@ -22,6 +34,8 @@ export interface UseListboxArgs {
 
 export type ListboxState = ReturnType<typeof useListbox>;
 
+const LIST_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter']);
+
 const TAB_STOPS = ':is(input, button, [tabindex]):not([tabindex="-1"], :disabled)';
 
 export function useListbox({
@@ -37,7 +51,8 @@ export function useListbox({
   autoHighlight,
 }: UseListboxArgs) {
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setAsked] = useState('');
+  const [listed, setListed] = useState('');
   const activeIdx = useRef(-1);
   const activeRow = useRef<HTMLElement | null>(null);
   const typeahead = useTypeahead();
@@ -59,14 +74,28 @@ export function useListbox({
     groups.forEach((group, gi) => {
       const rows = [];
       for (const option of group.items) {
-        if (!matches(option, query)) continue;
+        if (!matches(option, listed)) continue;
         rows.push({ option, index: navItems.length });
         navItems.push(option);
       }
       sections.push({ key: 'group:' + gi, label: group.label || undefined, rows });
     });
     return { sections, navItems };
-  }, [groups, query]);
+  }, [groups, listed]);
+
+  const landing =
+    listed || autoHighlight
+      ? edgeEnabled(navItems, false)
+      : navItems.findIndex((o) => isSelected(o.value) && !o.disabled);
+
+  const setQuery = (asked: string) => {
+    setAsked(asked);
+    setListed(asked);
+  };
+  const search = (asked: string) => {
+    setAsked(asked);
+    startTransition(() => setListed(asked));
+  };
 
   const show = () => {
     if (!disabled && !loading) setOpen(true);
@@ -84,19 +113,19 @@ export function useListbox({
   }
   const commitActive = () => commit(navItems[activeIdx.current]);
 
+  const isTouch = useMediaQuery('(pointer: coarse)');
+
   useEffect(() => {
     if (!open) setQuery('');
   }, [open]);
 
   useLayoutEffect(() => {
-    if (!open) return;
-    if (query || autoHighlight) activeIdx.current = edgeEnabled(navItems, false);
-    else activeIdx.current = navItems.findIndex((o) => isSelected(o.value) && !o.disabled);
-  }, [open, query]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (open) activeIdx.current = landing;
+  }, [open, listed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!open) return;
-    const ref = searchable ? searchRef : listRef;
+    const ref = searchable && !isTouch ? searchRef : listRef;
     if (ref.current) ref.current.focus();
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -134,12 +163,19 @@ export function useListbox({
 
   useLayoutEffect(() => {
     follow('instant');
-  }, [follow, query]);
+  }, [follow, listed]);
 
   useEffect(() => {
     const content = contentRef.current;
     if (!content) return;
-    const reflows = new ResizeObserver(() => follow('instant'));
+    let placed: string | null = null;
+    const reflows = new ResizeObserver(() => {
+      const row = activeRow.current;
+      const place = row ? [row.id, row.offsetTop, row.offsetWidth, row.offsetHeight].join() : '';
+      if (place === placed) return;
+      placed = place;
+      follow('instant');
+    });
     reflows.observe(content);
     return () => reflows.disconnect();
   }, [follow]);
@@ -165,7 +201,7 @@ export function useListbox({
     return !stops || !Array.from(stops).some((stop) => e.currentTarget.compareDocumentPosition(stop) & ahead);
   }
 
-  function onMenuKeyDown(e: KeyboardEvent) {
+  function pressKey(e: KeyboardEvent) {
     switch (e.key) {
       case 'Escape':
         e.preventDefault();
@@ -206,12 +242,22 @@ export function useListbox({
     }
   }
 
+  const press = useRef(pressKey);
+  press.current = pressKey;
+
+  function onMenuKeyDown(e: KeyboardEvent) {
+    if (listed !== query && LIST_KEYS.has(e.key)) flushSync(() => setListed(query));
+    press.current(e);
+  }
+
   const optId = (value: string) => baseId + '-opt-' + encodeURIComponent(value);
 
   return {
     open,
     query,
+    listed,
     setQuery,
+    search,
     triggerRef,
     listRef,
     contentRef,
@@ -224,6 +270,7 @@ export function useListbox({
     flat,
     sections,
     navItems,
+    landing,
     glide,
     isSelected,
     show,

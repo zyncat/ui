@@ -18,10 +18,21 @@ interface UseAnchorPositionProps {
   anchor?: VirtualAnchor | null;
   triggerRef: RefObject<HTMLElement>;
   panelRef: RefObject<HTMLElement>;
+  isFree?: boolean;
 }
 
-export function useAnchorPosition({ side, align, arrow, anchor, triggerRef, panelRef }: UseAnchorPositionProps) {
+export function useAnchorPosition({
+  side,
+  align,
+  arrow,
+  anchor,
+  triggerRef,
+  panelRef,
+  isFree = false,
+}: UseAnchorPositionProps) {
   useLayoutEffect(() => {
+    if (isFree) return undefined;
+
     const place = (animate: boolean) => {
       const t = anchor ?? triggerRef.current;
       const p = panelRef.current;
@@ -125,5 +136,5 @@ export function useAnchorPosition({ side, align, arrow, anchor, triggerRef, pane
       ro.disconnect();
       mover?.stop();
     };
-  }, [side, align, arrow, anchor]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [side, align, arrow, anchor, isFree]); // eslint-disable-line react-hooks/exhaustive-deps
 }

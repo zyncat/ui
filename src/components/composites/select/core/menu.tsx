@@ -11,6 +11,7 @@ import { useMotion, type MotionSpecs } from '../../../../motion/use-motion';
 import { motionFor, type MotionTransition } from '../../../../tokens/motion-tokens';
 import { menuSurfaceAttrs, type MenuSurfaceProps } from '../../../internal/menu/highlight';
 import { useAnchorWidth } from '../../../internal/menu/use-anchor-width';
+import { useDock } from '../../../internal/overlay/dock';
 import { useReturnFocus } from '../../../internal/overlay/focus';
 import { OverlayPortal, useOutsidePress, useOverlayEntry } from '../../../internal/overlay/layer';
 import { useAnchorPosition, type VirtualAnchor } from '../../../internal/overlay/position';
@@ -73,24 +74,37 @@ function MenuSurface({
 }: Omit<SelectMenuProps, 'open' | 'animation'> & MotionSpecs) {
   const menuRef = useRef<HTMLDivElement>(null);
   const entry = useOverlayEntry({ nodeRef: menuRef, dismissible: true, requestClose });
-  useMotion(menuRef, { animate, exit });
+  const dock = useDock({ panelRef: menuRef, scope: triggerRef.current, requestClose, motion: { animate, exit } });
+  useMotion(menuRef, dock.motion);
   useReturnFocus(menuRef);
-  useAnchorWidth(triggerRef, menuRef, width === 'trigger');
-  useAnchorPosition({ side: 'bottom', align: 'start', arrow: false, anchor, triggerRef, panelRef: menuRef });
+  useAnchorWidth(triggerRef, menuRef, width === 'trigger' && !dock.isDocked);
+  useAnchorPosition({
+    side: 'bottom',
+    align: 'start',
+    arrow: false,
+    anchor,
+    triggerRef,
+    panelRef: menuRef,
+    isFree: dock.isDocked,
+  });
   useOutsidePress({ entry, refs: [menuRef, triggerRef], enabled: true, onPress: requestClose });
 
   return (
-    <div
-      {...menuProps}
-      ref={menuRef}
-      className={cx('zc-menu-surface zc-select__menu', menuProps?.className)}
-      id={menuId}
-      role="presentation"
-      data-multiple={multiple ? 'true' : undefined}
-      {...menuSurfaceAttrs({ highlight, rail, size, weight, width })}
-    >
-      {children}
-    </div>
+    <>
+      {dock.scrim}
+      <div
+        {...menuProps}
+        {...dock.panelProps}
+        ref={menuRef}
+        className={cx('zc-menu-surface zc-select__menu', menuProps?.className)}
+        id={menuId}
+        role="presentation"
+        data-multiple={multiple ? 'true' : undefined}
+        {...menuSurfaceAttrs({ highlight, rail, size, weight, width })}
+      >
+        {children}
+      </div>
+    </>
   );
 }
 

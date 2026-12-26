@@ -132,13 +132,13 @@
   .zc-rg__marker {
     position: absolute;
     inset: 0;
-    margin: auto;
-    width: var(--radio-group-dot-inner);
-    height: var(--radio-group-dot-inner);
     border-radius: var(--radius-full);
-    background: var(--text-strong);
+    background: radial-gradient(
+      circle,
+      var(--text-strong) calc(var(--radio-group-dot-inner) / 2 - 0.022rem),
+      transparent calc(var(--radio-group-dot-inner) / 2 + 0.022rem)
+    );
     pointer-events: none;
-    will-change: transform;
   }
 
   .zc-rg-opt__body {
@@ -160,8 +160,10 @@
     text-wrap: pretty;
   }
 
-  .zc-rg-opt:hover:not(.zc-is-disabled):not(.zc-is-selected) .zc-rg-opt__dot {
-    border-color: var(--text-muted);
+  @media (hover: hover) {
+    .zc-rg-opt:hover:not(.zc-is-disabled):not(.zc-is-selected) .zc-rg-opt__dot {
+      border-color: var(--text-muted);
+    }
   }
   .zc-rg-opt:active:not(.zc-is-disabled) .zc-rg-opt__dot {
     transform: scale(0.92);
@@ -236,9 +238,11 @@
     pointer-events: none;
   }
 
-  .zc-rg--cards .zc-rg-opt:hover:not(.zc-is-disabled):not(.zc-is-selected) {
-    border-color: var(--border-strong);
-    background: var(--radio-group-hover-wash);
+  @media (hover: hover) {
+    .zc-rg--cards .zc-rg-opt:hover:not(.zc-is-disabled):not(.zc-is-selected) {
+      border-color: var(--border-strong);
+      background: var(--radio-group-hover-wash);
+    }
   }
   .zc-rg--cards .zc-rg-opt > .zc-rg-opt__icon,
   .zc-rg--cards .zc-rg-opt > .zc-rg-opt__control,

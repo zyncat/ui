@@ -16,6 +16,15 @@
     border-radius: inherit;
     box-shadow: none;
   }
+  .zc-overlay-panel--sheet-bottom > .zc-dialog .zc-dialog__footer {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+  .zc-overlay-panel--sheet-bottom > .zc-dialog .zc-dialog__footer > .zc-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--control-height-xl);
+  }
   .zc-overlay-panel--sheet-bottom[data-drag] > .zc-dialog::before {
     content: '';
     position: absolute;

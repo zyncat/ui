@@ -21,6 +21,7 @@ import { createPortal } from 'react-dom';
 import { sharedSlot } from '../../../shared-slot';
 import { inheritedThemeAttrs } from '../../../theme-scope';
 import { activationProps, type ActivateOn } from '../utils/activation';
+import { useCloseRequest } from './close-request';
 
 interface OverlayEntry {
   contains: (t: EventTarget | null) => boolean;
@@ -80,6 +81,8 @@ function useOverlayEntry({
       if (ovStack.length === 0) document.removeEventListener('keydown', ovOnDocKeyDown);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useCloseRequest(ref.current);
 
   return ref.current;
 }

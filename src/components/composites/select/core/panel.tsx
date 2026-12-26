@@ -29,6 +29,8 @@ export interface ListboxPanelProps extends MenuSurfaceProps, Pick<SelectMenuProp
   presets?: ReactNode;
 }
 
+const ROWS_ON_SHOW = 14;
+
 const defaultCheck = (selected: boolean) => (selected ? <Icon key="on" name="check" size="sm" weight="bold" /> : null);
 
 function LoadingRows() {
@@ -88,6 +90,8 @@ export function ListboxPanel({
         icon={opt.icon}
         label={opt.label}
         description={opt.description}
+        grows={Math.abs(row.index - lb.landing) < ROWS_ON_SHOW}
+        folds={row.index < ROWS_ON_SHOW}
         trailing={check(isSel) ? <span className="zc-select__option-check">{check(isSel)}</span> : null}
       />
     );
@@ -120,7 +124,7 @@ export function ListboxPanel({
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
             aria-controls={lb.listId}
-            onChange={(e) => lb.setQuery(e.target.value)}
+            onChange={(e) => lb.search(e.target.value)}
             onKeyDown={lb.onMenuKeyDown}
           />
         </div>
@@ -155,7 +159,7 @@ export function ListboxPanel({
                 </Presence>
               </div>
             ))}
-            {lb.navItems.length === 0 && <EmptyRow query={lb.query} />}
+            {lb.navItems.length === 0 && <EmptyRow query={lb.listed} />}
           </div>
         )}
       </div>

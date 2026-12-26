@@ -40,14 +40,28 @@ export interface MenuRowProps extends HTMLAttributes<HTMLDivElement>, DataAttrib
   label: ReactNode;
   description?: ReactNode;
   trailing?: ReactNode;
+  grows?: boolean;
+  folds?: boolean;
 }
 
-export function MenuRow({ ref, icon, label, description, trailing, className, ...rest }: MenuRowProps) {
+export function MenuRow({
+  ref,
+  icon,
+  label,
+  description,
+  trailing,
+  grows = true,
+  folds = true,
+  className,
+  ...rest
+}: MenuRowProps) {
+  const { animate, exit }: MotionSpecs = grows || folds ? collapseMotion() : {};
   return (
     <Motion
       ref={ref as Ref<HTMLElement | null>}
       className={cx('zc-menu-row', className)}
-      {...collapseMotion()}
+      animate={grows ? animate : undefined}
+      exit={folds ? exit : undefined}
       {...rest}
       data-desc={description ? 'true' : undefined}
     >

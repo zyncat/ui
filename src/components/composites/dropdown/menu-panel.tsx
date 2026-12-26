@@ -13,6 +13,7 @@ import { Icon } from '../../internal/icon/Icon';
 import { menuSurfaceAttrs } from '../../internal/menu/highlight';
 import { MenuRow } from '../../internal/menu/menu-row';
 import { useAnchorWidth } from '../../internal/menu/use-anchor-width';
+import { useDock } from '../../internal/overlay/dock';
 import { useReturnFocus } from '../../internal/overlay/focus';
 import { useOutsidePress, useOverlayEntry } from '../../internal/overlay/layer';
 import { useAnchorPosition } from '../../internal/overlay/position';
@@ -77,10 +78,24 @@ export function MenuPanel({ chain, depth, ...motion }: { chain: MenuChain; depth
 
   const entry = useOverlayEntry({ nodeRef: panelRef, dismissible: true, requestClose: cancel });
   const place = { side: nested ? 'right' : chain.side, align: nested ? 'start' : chain.align } as const;
-  useMotion(panelRef, motion);
+  const dock = useDock({
+    panelRef,
+    scope: refFor('trigger').current,
+    hasScrim: !nested,
+    requestClose: nested ? cancel : () => chain.dismiss(false),
+    motion,
+  });
+  useMotion(panelRef, dock.motion);
   useReturnFocus(panelRef);
-  useAnchorWidth(anchorRef, panelRef, !nested && chain.width === 'trigger');
-  useAnchorPosition({ ...place, arrow: false, anchor: nested ? null : chain.anchor, triggerRef: anchorRef, panelRef });
+  useAnchorWidth(anchorRef, panelRef, !nested && chain.width === 'trigger' && !dock.isDocked);
+  useAnchorPosition({
+    ...place,
+    arrow: false,
+    anchor: nested ? null : chain.anchor,
+    triggerRef: anchorRef,
+    panelRef,
+    isFree: dock.isDocked,
+  });
   useOutsidePress({ entry, refs: [panelRef, anchorRef], enabled: !nested, onPress: () => chain.dismiss(false) });
 
   function setActiveIdx(i: number) {
@@ -279,29 +294,33 @@ export function MenuPanel({ chain, depth, ...motion }: { chain: MenuChain; depth
   }
 
   return (
-    <div
-      {...(nested ? undefined : chain.htmlProps)}
-      {...menuSurfaceAttrs({ ...chain, width: nested ? 'auto' : chain.width })}
-      ref={panelRef as unknown as RefObject<HTMLDivElement>}
-      id={menuId}
-      className={cx('zc-menu-surface zc-menu-scroller zc-dropdown__menu', !nested && chain.htmlProps?.className)}
-      role={contentLevel ? 'dialog' : 'menu'}
-      tabIndex={-1}
-      aria-label={nested ? undefined : chain.ariaLabel}
-      aria-labelledby={
-        nested ? panelId(depth - 1) + '-item-' + level.ownerIdx : chain.ariaLabel ? undefined : chain.triggerId
-      }
-      data-nested={nested ? 'true' : undefined}
-      data-content={contentLevel ? 'true' : undefined}
-      onKeyDown={contentLevel ? onContentKeyDown : onKeyDown}
-      onPointerEnter={() => {
-        if (hoverDepth.current > depth) travel.current.from = null;
-        hoverDepth.current = depth;
-        stopTravel();
-      }}
-      onPointerMove={(e) => travel.current.active && !heading({ x: e.clientX, y: e.clientY }) && abortTravel()}
-    >
-      {contentLevel ? level.content : renderRows()}
-    </div>
+    <>
+      {dock.scrim}
+      <div
+        {...(nested ? undefined : chain.htmlProps)}
+        {...dock.panelProps}
+        {...menuSurfaceAttrs({ ...chain, width: nested ? 'auto' : chain.width })}
+        ref={panelRef as unknown as RefObject<HTMLDivElement>}
+        id={menuId}
+        className={cx('zc-menu-surface zc-menu-scroller zc-dropdown__menu', !nested && chain.htmlProps?.className)}
+        role={contentLevel ? 'dialog' : 'menu'}
+        tabIndex={-1}
+        aria-label={nested ? undefined : chain.ariaLabel}
+        aria-labelledby={
+          nested ? panelId(depth - 1) + '-item-' + level.ownerIdx : chain.ariaLabel ? undefined : chain.triggerId
+        }
+        data-nested={nested ? 'true' : undefined}
+        data-content={contentLevel ? 'true' : undefined}
+        onKeyDown={contentLevel ? onContentKeyDown : onKeyDown}
+        onPointerEnter={() => {
+          if (hoverDepth.current > depth) travel.current.from = null;
+          hoverDepth.current = depth;
+          stopTravel();
+        }}
+        onPointerMove={(e) => travel.current.active && !heading({ x: e.clientX, y: e.clientY }) && abortTravel()}
+      >
+        {contentLevel ? level.content : renderRows()}
+      </div>
+    </>
   );
 }
