@@ -56,8 +56,10 @@
     cursor: pointer;
     transition: var(--transition-colors);
   }
-  .zc-on-emoji-cat:hover {
-    color: var(--text-body);
+  @media (hover: hover) {
+    .zc-on-emoji-cat:hover {
+      color: var(--text-body);
+    }
   }
   .zc-on-emoji-cat--active {
     color: var(--text-accent);

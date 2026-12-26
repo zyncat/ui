@@ -404,8 +404,10 @@
     transition: background-color var(--duration-fast) var(--ease-standard);
   }
 
-  .zc-facebook-feed-reel__mute:hover {
-    background: rgba(255, 255, 255, 0.28);
+  @media (hover: hover) {
+    .zc-facebook-feed-reel__mute:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
   }
 
   .zc-facebook-feed-reel__mute:focus-visible {
@@ -833,8 +835,10 @@
     content: '';
   }
 
-  .zc-facebook-feed-story__mute:hover {
-    opacity: 0.7;
+  @media (hover: hover) {
+    .zc-facebook-feed-story__mute:hover {
+      opacity: 0.7;
+    }
   }
 
   .zc-facebook-feed-story__mute:focus-visible {

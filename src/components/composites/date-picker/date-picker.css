@@ -20,8 +20,10 @@
     color: var(--text-disabled);
   }
 
-  .zc-dtf__trigger:hover:not(:disabled):not(:focus):not([aria-expanded='true']) {
-    background-color: color-mix(in oklab, var(--bg-surface) 55%, var(--bg-muted));
+  @media (hover: hover) {
+    .zc-dtf__trigger:hover:not(:disabled):not(:focus):not([aria-expanded='true']) {
+      background-color: color-mix(in oklab, var(--bg-surface) 55%, var(--bg-muted));
+    }
   }
 
   .zc-dtf__trigger[aria-expanded='true']:not(:disabled) {
@@ -72,9 +74,13 @@
     cursor: pointer;
     transition: var(--transition-control);
   }
-  .zc-dtp__jump:hover,
   .zc-dtp__jump[aria-expanded='true'] {
     background: var(--neutral-wash);
+  }
+  @media (hover: hover) {
+    .zc-dtp__jump:hover {
+      background: var(--neutral-wash);
+    }
   }
   .zc-dtp__jump:focus-visible {
     outline: var(--focus-ring);
@@ -144,8 +150,10 @@
     font-family: var(--font-body);
     font-variant-numeric: tabular-nums;
   }
-  .zc-dtp__jumpOpt:hover:not(:disabled):not(.zc-is-active) {
-    color: var(--text-strong);
+  @media (hover: hover) {
+    .zc-dtp__jumpOpt:hover:not(:disabled):not(.zc-is-active) {
+      color: var(--text-strong);
+    }
   }
   .zc-dtp__jumpOpt:focus-visible {
     outline: var(--focus-ring);
@@ -193,9 +201,11 @@
     cursor: pointer;
     transition: var(--transition-control);
   }
-  .zc-dtp__nav:hover:not(:disabled) {
-    background: var(--neutral-wash);
-    color: var(--text-strong);
+  @media (hover: hover) {
+    .zc-dtp__nav:hover:not(:disabled) {
+      background: var(--neutral-wash);
+      color: var(--text-strong);
+    }
   }
   .zc-dtp__nav:active:not(:disabled) {
     background: var(--bg-muted);
@@ -251,8 +261,10 @@
     cursor: pointer;
     transition: var(--transition-control);
   }
-  .zc-dtp__day:hover:not(:disabled) {
-    color: var(--text-strong);
+  @media (hover: hover) {
+    .zc-dtp__day:hover:not(:disabled) {
+      color: var(--text-strong);
+    }
   }
   .zc-dtp__day:focus-visible {
     outline: var(--focus-ring);
@@ -420,8 +432,10 @@
     transition: var(--transition-control);
     white-space: nowrap;
   }
-  .zc-drp__preset:hover {
-    color: var(--text-strong);
+  @media (hover: hover) {
+    .zc-drp__preset:hover {
+      color: var(--text-strong);
+    }
   }
   .zc-drp__preset:disabled {
     color: var(--text-disabled);
@@ -668,8 +682,10 @@
   .zc-tfd.zc-is-error .zc-tfd__box {
     border-color: var(--danger);
   }
-  .zc-tfd.zc-is-error .zc-tfd__box:hover:not(.zc-is-disabled):not(:focus-within) {
-    border-color: var(--danger-text);
+  @media (hover: hover) {
+    .zc-tfd.zc-is-error .zc-tfd__box:hover:not(.zc-is-disabled):not(:focus-within) {
+      border-color: var(--danger-text);
+    }
   }
   .zc-tfd.zc-is-error .zc-tfd__box:focus-within {
     outline: var(--ring-danger);

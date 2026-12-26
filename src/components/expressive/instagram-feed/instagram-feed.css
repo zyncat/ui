@@ -150,13 +150,17 @@
     background: transparent;
   }
 
-  .zc-instagram-feed__follow:hover {
-    background: #dbdbdb;
+  @media (hover: hover) {
+    .zc-instagram-feed__follow:hover {
+      background: #dbdbdb;
+    }
   }
 
-  .zc-instagram-feed[data-type='video'] .zc-instagram-feed__follow:hover {
-    background: transparent;
-    opacity: 0.7;
+  @media (hover: hover) {
+    .zc-instagram-feed[data-type='video'] .zc-instagram-feed__follow:hover {
+      background: transparent;
+      opacity: 0.7;
+    }
   }
 
   .zc-instagram-feed__menu {
@@ -316,9 +320,11 @@
     border-radius: 4px;
   }
 
-  .zc-instagram-feed__glyph-button:hover,
-  .zc-instagram-feed__menu:hover {
-    opacity: 0.6;
+  @media (hover: hover) {
+    .zc-instagram-feed__glyph-button:hover,
+    .zc-instagram-feed__menu:hover {
+      opacity: 0.6;
+    }
   }
 
   .zc-instagram-feed__glyph {

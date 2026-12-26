@@ -181,8 +181,10 @@
     transition: margin-left var(--duration-base) var(--ease-entrance);
   }
 
-  .zc-avatar-group:hover > .zc-avatar + .zc-avatar {
-    margin-left: var(--space-1);
+  @media (hover: hover) {
+    .zc-avatar-group:hover > .zc-avatar + .zc-avatar {
+      margin-left: var(--space-1);
+    }
   }
 
   .zc-avatar--overflow .zc-avatar__initials {

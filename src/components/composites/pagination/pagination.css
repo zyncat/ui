@@ -33,10 +33,14 @@
   .zc-pgn__btn .zc-icon {
     transition: transform var(--duration-fast) var(--ease-standard);
   }
-  .zc-pgn__btn--prev:hover:not(:disabled) .zc-icon {
-    transform: translateX(calc(var(--space-px) * -1));
+  @media (hover: hover) {
+    .zc-pgn__btn--prev:hover:not(:disabled) .zc-icon {
+      transform: translateX(calc(var(--space-px) * -1));
+    }
   }
-  .zc-pgn__btn--next:hover:not(:disabled) .zc-icon {
-    transform: translateX(var(--space-px));
+  @media (hover: hover) {
+    .zc-pgn__btn--next:hover:not(:disabled) .zc-icon {
+      transform: translateX(var(--space-px));
+    }
   }
 }

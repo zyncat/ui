@@ -87,17 +87,23 @@
     cursor: pointer;
     transition: var(--transition-colors);
   }
-  .zc-theme-switcher__card:hover,
   .zc-theme-switcher__card.zc-is-selected {
     color: var(--text-strong);
+  }
+  @media (hover: hover) {
+    .zc-theme-switcher__card:hover {
+      color: var(--text-strong);
+    }
   }
   .zc-theme-switcher__card:focus-visible {
     outline: var(--ring-accent);
   }
-  .zc-theme-switcher__card:hover .zc-theme-switcher__preview {
-    transform: translateY(calc(-2 * var(--space-px))) scale(1.06);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
+  @media (hover: hover) {
+    .zc-theme-switcher__card:hover .zc-theme-switcher__preview {
+      transform: translateY(calc(-2 * var(--space-px))) scale(1.06);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
   }
   .zc-theme-switcher__card:active .zc-theme-switcher__preview {
     transform: none;

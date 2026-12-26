@@ -176,15 +176,24 @@
   .zc-toast__action {
     flex: none;
   }
-  .zc-toast .zc-toast__action,
-  .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
+  .zc-toast .zc-toast__action {
     border-color: transparent;
     background: var(--toast-action);
     box-shadow: none;
     color: var(--toast-ink);
   }
-  .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
-    background: var(--toast-action-hover);
+  @media (hover: hover) {
+    .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
+      border-color: transparent;
+      background: var(--toast-action);
+      box-shadow: none;
+      color: var(--toast-ink);
+    }
+  }
+  @media (hover: hover) {
+    .zc-toast .zc-toast__action:hover:not(:disabled):not(.zc-is-loading) {
+      background: var(--toast-action-hover);
+    }
   }
 
   .zc-toast__close {
@@ -206,13 +215,19 @@
       var(--transition-control),
       opacity var(--duration-fast) var(--ease-standard);
   }
-  .zc-toast:hover .zc-toast__close,
   .zc-toast:focus-within .zc-toast__close {
     opacity: 1;
   }
-  .zc-toast__close:hover {
-    background: color-mix(in oklab, var(--glass-fg) 9%, transparent);
-    color: var(--glass-fg);
+  @media (hover: hover) {
+    .zc-toast:hover .zc-toast__close {
+      opacity: 1;
+    }
+  }
+  @media (hover: hover) {
+    .zc-toast__close:hover {
+      background: color-mix(in oklab, var(--glass-fg) 9%, transparent);
+      color: var(--glass-fg);
+    }
   }
   .zc-toast__close:active {
     background: color-mix(in oklab, var(--glass-fg) 14%, transparent);

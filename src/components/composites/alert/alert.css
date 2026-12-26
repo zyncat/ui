@@ -86,9 +86,11 @@
     color: var(--alert-fg);
     background: transparent;
   }
-  .zc-alert__action:hover:not(:disabled) {
-    color: var(--alert-fg);
-    background: var(--alert-wash);
+  @media (hover: hover) {
+    .zc-alert__action:hover:not(:disabled) {
+      color: var(--alert-fg);
+      background: var(--alert-wash);
+    }
   }
   .zc-alert__action:active:not(:disabled) {
     background: color-mix(in oklab, var(--alert-hue) 16%, transparent);
@@ -114,9 +116,11 @@
     cursor: pointer;
     transition: var(--transition-control);
   }
-  .zc-alert__close:hover {
-    background: color-mix(in oklab, var(--alert-fg) 9%, transparent);
-    color: var(--alert-fg);
+  @media (hover: hover) {
+    .zc-alert__close:hover {
+      background: color-mix(in oklab, var(--alert-fg) 9%, transparent);
+      color: var(--alert-fg);
+    }
   }
   .zc-alert__close:active {
     background: color-mix(in oklab, var(--alert-fg) 14%, transparent);

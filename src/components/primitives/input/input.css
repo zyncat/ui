@@ -48,8 +48,10 @@
   .zc-fld__input::placeholder {
     color: var(--text-subtle);
   }
-  .zc-fld__input:hover:not(:disabled):not(:focus) {
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    .zc-fld__input:hover:not(:disabled):not(:focus) {
+      border-color: var(--border-strong);
+    }
   }
   .zc-fld__input:focus {
     border-color: var(--accent);
@@ -130,9 +132,11 @@
     cursor: pointer;
     transition: var(--transition-control);
   }
-  .zc-fld__action:hover {
-    color: var(--text-strong);
-    background: var(--bg-muted);
+  @media (hover: hover) {
+    .zc-fld__action:hover {
+      color: var(--text-strong);
+      background: var(--bg-muted);
+    }
   }
   .zc-fld__action:focus-visible {
     color: var(--text-strong);
@@ -145,8 +149,10 @@
   .zc-fld.zc-is-error .zc-fld__input {
     border-color: var(--danger);
   }
-  .zc-fld.zc-is-error .zc-fld__input:hover:not(:disabled):not(:focus) {
-    border-color: var(--danger-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-error .zc-fld__input:hover:not(:disabled):not(:focus) {
+      border-color: var(--danger-text);
+    }
   }
   .zc-fld.zc-is-error .zc-fld__input:focus {
     outline: var(--ring-danger);
@@ -158,8 +164,10 @@
   .zc-fld.zc-is-warning .zc-fld__input {
     border-color: var(--warning);
   }
-  .zc-fld.zc-is-warning .zc-fld__input:hover:not(:disabled):not(:focus) {
-    border-color: var(--warning-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-warning .zc-fld__input:hover:not(:disabled):not(:focus) {
+      border-color: var(--warning-text);
+    }
   }
   .zc-fld.zc-is-warning .zc-fld__input:focus {
     outline: var(--ring-warning);
@@ -170,8 +178,10 @@
   .zc-fld.zc-is-success .zc-fld__input {
     border-color: var(--success);
   }
-  .zc-fld.zc-is-success .zc-fld__input:hover:not(:disabled):not(:focus) {
-    border-color: var(--success-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-success .zc-fld__input:hover:not(:disabled):not(:focus) {
+      border-color: var(--success-text);
+    }
   }
   .zc-fld.zc-is-success .zc-fld__input:focus {
     outline: var(--ring-success);
@@ -239,9 +249,11 @@
   .zc-numf__step--plus {
     right: var(--numf-inset);
   }
-  .zc-numf__step:hover {
-    background: var(--neutral-wash);
-    color: var(--text-strong);
+  @media (hover: hover) {
+    .zc-numf__step:hover {
+      background: var(--neutral-wash);
+      color: var(--text-strong);
+    }
   }
   .zc-numf__step:active {
     background: var(--bg-muted);
@@ -274,8 +286,10 @@
     caret-color: var(--accent);
     appearance: none;
   }
-  .zc-otp__slot:hover:not(:disabled):not(:focus) {
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    .zc-otp__slot:hover:not(:disabled):not(:focus) {
+      border-color: var(--border-strong);
+    }
   }
   .zc-otp__slot:focus {
     border-color: var(--accent);
@@ -305,18 +319,27 @@
   .zc-otp.zc-is-error .zc-otp__slot {
     border-color: var(--danger);
   }
-  .zc-otp.zc-is-error .zc-otp__slot:hover:not(:disabled):not(:focus) {
-    border-color: var(--danger-text);
+  @media (hover: hover) {
+    .zc-otp.zc-is-error .zc-otp__slot:hover:not(:disabled):not(:focus) {
+      border-color: var(--danger-text);
+    }
   }
   .zc-otp.zc-is-error .zc-otp__slot:focus {
     outline: var(--ring-danger);
   }
-  .zc-otp.zc-is-success .zc-otp__slot,
-  .zc-otp.zc-is-success .zc-otp__slot:hover:not(:disabled):not(:focus) {
+  .zc-otp.zc-is-success .zc-otp__slot {
     border-color: var(--accent);
     background: var(--bg-surface);
     color: var(--text-strong);
     transition-delay: var(--_otp-delay, 0s);
+  }
+  @media (hover: hover) {
+    .zc-otp.zc-is-success .zc-otp__slot:hover:not(:disabled):not(:focus) {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      transition-delay: var(--_otp-delay, 0s);
+    }
   }
 
   @media (pointer: coarse) {

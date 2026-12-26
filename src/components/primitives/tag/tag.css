@@ -85,12 +85,16 @@
     height: var(--space-3);
     transition: transform var(--duration-base) var(--ease-standard);
   }
-  .zc-tag__remove:hover {
-    color: var(--text-strong);
-    background: var(--bg-muted);
+  @media (hover: hover) {
+    .zc-tag__remove:hover {
+      color: var(--text-strong);
+      background: var(--bg-muted);
+    }
   }
-  .zc-tag__remove:hover svg {
-    transform: rotate(30deg);
+  @media (hover: hover) {
+    .zc-tag__remove:hover svg {
+      transform: rotate(30deg);
+    }
   }
   .zc-tag__remove:active {
     transform: scale(0.9);
@@ -99,10 +103,15 @@
     outline: var(--focus-ring);
   }
 
-  .zc-tag:has(.zc-tag__remove:hover):not([data-disabled]),
   .zc-tag:has(.zc-tag__remove:focus-visible) {
     color: var(--text-muted);
     border-color: var(--border-strong);
+  }
+  @media (hover: hover) {
+    .zc-tag:has(.zc-tag__remove:hover):not([data-disabled]) {
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
   }
 
   .zc-tag--toggle {
@@ -112,9 +121,11 @@
       var(--transition-control),
       transform var(--duration-fast) var(--ease-standard);
   }
-  .zc-tag--toggle:hover:not(:disabled) {
-    border-color: var(--border-strong);
-    background: var(--neutral-wash);
+  @media (hover: hover) {
+    .zc-tag--toggle:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--neutral-wash);
+    }
   }
   .zc-tag--toggle:active:not(:disabled) {
     transform: translateY(var(--space-px));
@@ -128,10 +139,17 @@
     color: var(--text-subtle);
   }
   .zc-tag--toggle[aria-pressed='true'],
-  .zc-tag--toggle[aria-pressed='true']:is(:hover, :active):not(:disabled) {
+  .zc-tag--toggle[aria-pressed='true']:active:not(:disabled) {
     color: var(--on-ink);
     border-color: transparent;
     background: var(--ink);
+  }
+  @media (hover: hover) {
+    .zc-tag--toggle[aria-pressed='true']:is(:hover, :active):not(:disabled) {
+      color: var(--on-ink);
+      border-color: transparent;
+      background: var(--ink);
+    }
   }
   .zc-tag--toggle[aria-pressed='true'] .zc-tag__count {
     color: inherit;
@@ -193,8 +211,10 @@
     .zc-tag__remove svg {
       transition: none;
     }
-    .zc-tag__remove:hover svg {
-      transform: none;
+    @media (hover: hover) {
+      .zc-tag__remove:hover svg {
+        transform: none;
+      }
     }
     .zc-tag__remove:active {
       transform: none;

@@ -102,8 +102,10 @@
     font-size: var(--icon-md);
     transition: var(--transition-control);
   }
-  .zc-dialog__close:hover {
-    background: var(--neutral-wash);
+  @media (hover: hover) {
+    .zc-dialog__close:hover {
+      background: var(--neutral-wash);
+    }
   }
   .zc-dialog__close:active {
     background: var(--bg-muted);

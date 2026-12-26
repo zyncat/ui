@@ -153,12 +153,14 @@
   .zc-badge--outline .zc-badge__dot {
     box-shadow: 0 0 0 2.5px color-mix(in oklab, var(--badge-dot) 16%, transparent);
   }
-  .zc-badge--outline:hover {
-    transform: translateY(calc(var(--space-px) * -1));
-    box-shadow:
-      inset 0 0 0 var(--border-hairline) color-mix(in oklab, var(--badge-fg) 42%, transparent),
-      inset 0 1px 0 0 var(--badge-sheen-hover),
-      var(--shadow-sm);
+  @media (hover: hover) {
+    .zc-badge--outline:hover {
+      transform: translateY(calc(var(--space-px) * -1));
+      box-shadow:
+        inset 0 0 0 var(--border-hairline) color-mix(in oklab, var(--badge-fg) 42%, transparent),
+        inset 0 1px 0 0 var(--badge-sheen-hover),
+        var(--shadow-sm);
+    }
   }
 
   .zc-badge__morph {
@@ -196,8 +198,10 @@
     .zc-badge--outline {
       transition: none;
     }
-    .zc-badge--outline:hover {
-      transform: none;
+    @media (hover: hover) {
+      .zc-badge--outline:hover {
+        transform: none;
+      }
     }
     .zc-badge__dot--live::after {
       animation: none;

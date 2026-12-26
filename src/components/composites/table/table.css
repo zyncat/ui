@@ -179,9 +179,11 @@
   .zc-tbl__cell--center .zc-tbl__sort {
     justify-content: center;
   }
-  .zc-tbl__sort:hover {
-    color: var(--text-strong);
-    background: var(--neutral-wash);
+  @media (hover: hover) {
+    .zc-tbl__sort:hover {
+      color: var(--text-strong);
+      background: var(--neutral-wash);
+    }
   }
   .zc-tbl__sort:focus-visible {
     outline: var(--focus-ring);
@@ -198,9 +200,13 @@
       opacity var(--duration-fast) var(--ease-standard),
       transform var(--duration-base) var(--ease-glide);
   }
-  .zc-tbl__sort:hover .zc-tbl__sortIcon,
   .zc-tbl__sort:focus-visible .zc-tbl__sortIcon {
     opacity: 0.5;
+  }
+  @media (hover: hover) {
+    .zc-tbl__sort:hover .zc-tbl__sortIcon {
+      opacity: 0.5;
+    }
   }
   .zc-tbl__sortIcon.zc-is-on {
     opacity: 1;
@@ -252,8 +258,10 @@
       transform var(--duration-base) var(--ease-entrance),
       visibility 0s;
   }
-  .zc-tbl__bulk .zc-cbx:not(.zc-cbx--disabled):hover {
-    background: transparent;
+  @media (hover: hover) {
+    .zc-tbl__bulk .zc-cbx:not(.zc-cbx--disabled):hover {
+      background: transparent;
+    }
   }
   .zc-tbl__bulkCount {
     display: inline-flex;

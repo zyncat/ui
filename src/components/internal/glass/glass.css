@@ -41,16 +41,20 @@
     z-index: 1;
   }
 
-  .zc-glass--interactive:hover {
-    transform: translateY(calc(var(--space-px) * -1));
-    box-shadow:
-      var(--glass-highlight),
-      inset 0 0 0 var(--border-hairline) color-mix(in oklab, var(--glass-fg) 26%, transparent),
-      var(--glass-shadow-hover);
+  @media (hover: hover) {
+    .zc-glass--interactive:hover {
+      transform: translateY(calc(var(--space-px) * -1));
+      box-shadow:
+        var(--glass-highlight),
+        inset 0 0 0 var(--border-hairline) color-mix(in oklab, var(--glass-fg) 26%, transparent),
+        var(--glass-shadow-hover);
+    }
   }
-  .zc-glass--interactive:hover::before {
-    opacity: var(--glass-sheen-hover);
-    transform: translateY(-8%);
+  @media (hover: hover) {
+    .zc-glass--interactive:hover::before {
+      opacity: var(--glass-sheen-hover);
+      transform: translateY(-8%);
+    }
   }
 
   .zc-glass-glint::after {
@@ -88,11 +92,15 @@
     .zc-glass::before {
       transition: none;
     }
-    .zc-glass--interactive:hover {
-      transform: none;
+    @media (hover: hover) {
+      .zc-glass--interactive:hover {
+        transform: none;
+      }
     }
-    .zc-glass--interactive:hover::before {
-      transform: none;
+    @media (hover: hover) {
+      .zc-glass--interactive:hover::before {
+        transform: none;
+      }
     }
     .zc-glass-glint::after {
       animation: none;

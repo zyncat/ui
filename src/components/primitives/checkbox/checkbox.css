@@ -32,11 +32,15 @@
       --cbx-dash: 1;
     }
 
-    &:not(.zc-cbx--disabled):hover {
-      background: var(--neutral-wash);
+    @media (hover: hover) {
+      &:not(.zc-cbx--disabled):hover {
+        background: var(--neutral-wash);
+      }
     }
-    &:not(.zc-cbx--disabled):hover:not(:has(:checked, :indeterminate)) {
-      --cbx-off: var(--cbx-on);
+    @media (hover: hover) {
+      &:not(.zc-cbx--disabled):hover:not(:has(:checked, :indeterminate)) {
+        --cbx-off: var(--cbx-on);
+      }
     }
     &:not(.zc-cbx--disabled):active {
       --cbx-press: 0.88;

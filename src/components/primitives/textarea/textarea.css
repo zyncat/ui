@@ -16,8 +16,10 @@
     transition: var(--transition-control);
     outline: var(--ring-rest);
   }
-  .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
-    border-color: var(--border-strong);
+  @media (hover: hover) {
+    .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
+      border-color: var(--border-strong);
+    }
   }
   .zc-txa:focus-within {
     border-color: var(--accent);
@@ -141,8 +143,10 @@
   .zc-fld.zc-is-error .zc-txa {
     border-color: var(--danger);
   }
-  .zc-fld.zc-is-error .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
-    border-color: var(--danger-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-error .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
+      border-color: var(--danger-text);
+    }
   }
   .zc-fld.zc-is-error .zc-txa:focus-within {
     outline: var(--ring-danger);
@@ -150,8 +154,10 @@
   .zc-fld.zc-is-warning .zc-txa {
     border-color: var(--warning);
   }
-  .zc-fld.zc-is-warning .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
-    border-color: var(--warning-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-warning .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
+      border-color: var(--warning-text);
+    }
   }
   .zc-fld.zc-is-warning .zc-txa:focus-within {
     outline: var(--ring-warning);
@@ -159,8 +165,10 @@
   .zc-fld.zc-is-success .zc-txa {
     border-color: var(--success);
   }
-  .zc-fld.zc-is-success .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
-    border-color: var(--success-text);
+  @media (hover: hover) {
+    .zc-fld.zc-is-success .zc-txa:hover:not(.zc-is-disabled):not(.zc-is-readonly):not(:focus-within) {
+      border-color: var(--success-text);
+    }
   }
   .zc-fld.zc-is-success .zc-txa:focus-within {
     outline: var(--ring-success);
